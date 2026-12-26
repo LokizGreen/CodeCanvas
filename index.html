@@ -155,7 +155,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 #chooser{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
 #chooser[hidden]{display:none}#chooser>div{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
 #chooser .btn{width:260px;padding:34px 16px;border-radius:14px}#chooser b{display:block;font-size:19px;margin-bottom:6px}#chooser small{color:var(--muted);font-size:12px}
-body.js-mode .rbx,body.js-mode #studio-menu,body:not(.js-mode) .jsonly{display:none}
+body.js-mode .rbx,body.js-mode #studio-menu,body:not(.js-mode) .jsonly{display:none}body.nonjs-code-mode .jsonly{display:none}
 body.js-mode{--bg:#090806;--panel:#13100b;--panel2:#20170c;--border:#493114;--text:#f3e4c6;--muted:#a28b68;--accent:#ffb02e;--accent2:#c8791c;background:var(--bg);font-family:var(--mono)}
 body.js-mode .topbar,body.js-mode .tabs,body.js-mode .ribbon,body.js-mode .timeline-bar,body.js-mode .status-bar,body.js-mode .sidebar{background:var(--panel);border-color:var(--border)}
 body.js-mode .btn{font-family:var(--mono);background:var(--panel2);border-color:#573b17;color:#f6d89a}body.js-mode .btn:hover,body.js-mode .btn.on{background:#3a260d;border-color:var(--accent);color:#ffd27a}body.js-mode .btn.primary{background:#9a5b11;border-color:#f5a623;color:#fff1d0}
@@ -173,7 +173,25 @@ body.js-mode .main>.sidebar.left{overflow:hidden}
 body.js-mode .main>.viewport{overflow:hidden;isolation:isolate}
 body.js-mode .timeline-bar{position:relative;z-index:10;flex:none;height:230px;overflow:hidden;background:#13100b}
 body.js-mode .tl-controls,body.js-mode .tl-scroll{background:#13100b}
-body.js-mode .status-bar{position:relative;z-index:11;background:#13100b}</style>
+body.js-mode .status-bar{position:relative;z-index:11;background:#13100b}
+body.godot-mode{--bg:#20242b;--panel:#292e37;--panel2:#343b47;--border:#414b5b;--text:#e1e8f2;--muted:#9ba9bb;--accent:#478cbf;--accent2:#356f9d;background:#20242b;font-family:var(--mono)}
+body.godot-mode .topbar,body.godot-mode .tabs,body.godot-mode .ribbon,body.godot-mode .timeline-bar,body.godot-mode .status-bar,body.godot-mode .sidebar{background:#292e37;border-color:#414b5b}
+body.godot-mode .btn{background:#343b47;border-color:#4b5869;color:#d7e4f3}body.godot-mode .btn:hover,body.godot-mode .btn.on{background:#394d63;border-color:#5ca2d6;color:#fff}body.godot-mode .btn.primary{background:#2878a8;border-color:#61b5e6;color:#fff}
+body.godot-mode .tabs button.on,body.godot-mode .panel-title{background:#303946;color:#8fc9f2}
+body.godot-mode .sidebar.left .panel-title,body.godot-mode .sidebar.right .panel-title{border-bottom:1px solid #414b5b}
+body.godot-mode .viewport{background:#202830!important}body.godot-mode .code-block{background:#191d24;border-color:#414b5b;color:#d5e4f5}
+body.godot-mode .part-item.active,body.godot-mode .row.sel{background:rgba(71,140,191,.2);color:#9ed3f5}body.godot-mode .row{border-color:#343c48;color:#b5c3d3}body.godot-mode .tick{color:#8298b0}body.godot-mode .tl-playhead{background:#59a6d8}
+body.godot-mode .key{background:#367eaa;border-color:#8dcefa}body.godot-mode .key:hover,body.godot-mode .key.on{background:#a3ddff;box-shadow:0 0 8px #4c9dcc}body.godot-mode .time,body.godot-mode .kf-count{color:#8fc9f2}
+body.blender-mode{--bg:#252629;--panel:#303236;--panel2:#3b3d42;--border:#1e2023;--text:#e1e1e1;--muted:#a7a9ad;--accent:#e87b16;--accent2:#a94f0d;background:#252629;font-family:var(--mono)}
+body.blender-mode .topbar,body.blender-mode .tabs,body.blender-mode .ribbon,body.blender-mode .timeline-bar,body.blender-mode .status-bar,body.blender-mode .sidebar{background:#303236;border-color:#1e2023}
+body.blender-mode .btn{background:#3b3d42;border-color:#1e2023;color:#e1e1e1}body.blender-mode .btn:hover,body.blender-mode .btn.on{background:#4a4c51;border-color:#e87b16;color:#fff}body.blender-mode .btn.primary{background:#b85c12;border-color:#f09236;color:#fff}
+body.blender-mode .tabs button.on,body.blender-mode .panel-title{background:#393b40;color:#f09a42}
+body.blender-mode .sidebar.left .panel-title,body.blender-mode .sidebar.right .panel-title{border-bottom:1px solid #1e2023}
+body.blender-mode .viewport{background:#26282b!important}body.blender-mode .code-block{background:#222326;border-color:#1e2023;color:#d4d5d7}
+body.blender-mode .part-item.active,body.blender-mode .row.sel{background:rgba(232,123,22,.2);color:#ffad59}body.blender-mode .row{border-color:#282a2e;color:#c0c1c3}body.blender-mode .tick{color:#9b9da1}body.blender-mode .tl-playhead{background:#f18a2a}
+body.blender-mode .key{background:#a95414;border-color:#ffc17b}body.blender-mode .key:hover,body.blender-mode .key.on{background:#ff9a35;box-shadow:0 0 8px #d97619}body.blender-mode .time,body.blender-mode .kf-count{color:#f09a42}
+#godot-tools[hidden],#blender-tools[hidden]{display:none}
+</style>
 </head>
 <body>
 <svg style="display:none"><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 7l5 5-5 5M20 12H9a5 5 0 0 0 0 10"/></symbol><symbol id="i-mirror" viewBox="0 0 24 24"><path d="M12 3v18M8 7l-5 5 5 5z"/><path style="fill:var(--b)" d="M16 7l5 5-5 5z"/></symbol><symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect style="fill:var(--a)" x="9" y="3" width="6" height="4" rx="1"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><path style="fill:var(--b)" d="M3 7h7l2 3h9v9H3z"/></symbol><symbol id="i-drag" viewBox="0 0 24 24"><path style="fill:var(--b)" d="M5 4l13 6-5 2-2 6z"/><path d="M15 15l5 5"/></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/><circle style="fill:var(--b)" cx="12" cy="12" r="3"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><rect style="fill:var(--a)" x="3" y="13" width="8" height="8" rx="2"/><path d="M13 11l7-7M14 4h6v6"/></symbol><symbol id="i-rotate" viewBox="0 0 24 24"><path d="M19 8a8 8 0 1 0 1 6M20 3v6h-6"/><circle style="fill:var(--b)" cx="12" cy="12" r="3"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path style="fill:var(--a)" d="M10 4l7 8-7 8-7-8z"/><path d="M19 3v6M16 6h6"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path style="fill:var(--b)" d="M7 4l13 8-13 8z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect style="fill:var(--b)" x="6" y="5" width="4" height="14" rx="1"/><rect style="fill:var(--b)" x="14" y="5" width="4" height="14" rx="1"/></symbol><symbol id="i-start" viewBox="0 0 24 24"><path d="M5 5v14"/><path style="fill:var(--a)" d="M19 5l-10 7 10 7z"/></symbol><symbol id="i-end" viewBox="0 0 24 24"><path d="M19 5v14"/><path style="fill:var(--a)" d="M5 5l10 7-10 7z"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path style="fill:var(--a)" d="M16 11l5-3v8l-5-3z"/><circle style="fill:var(--b)" cx="8" cy="11" r="2"/></symbol><symbol id="i-pngs" viewBox="0 0 24 24"><path d="M8 4h12v12"/><rect style="fill:var(--a)" x="4" y="8" width="12" height="12" rx="2"/><circle style="fill:var(--b)" cx="8" cy="12" r="2"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v11M7 10l5 5 5-5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="4" y="4" width="11" height="11" rx="2"/><rect style="fill:var(--a)" x="9" y="9" width="11" height="11" rx="2"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path style="fill:var(--a)" d="M12 3l8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></symbol><symbol id="i-world" viewBox="0 0 24 24"><circle style="fill:var(--b)" cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><rect style="fill:var(--a)" x="5" y="8" width="14" height="11" rx="4"/><path d="M12 8V4M9 13h.1M15 13h.1"/></symbol></svg>
@@ -182,6 +200,8 @@ body.js-mode .status-bar{position:relative;z-index:11;background:#13100b}</style
 <div id="studio-menu" class="project-menu" style="top:36px" hidden><div class="project-menu-title" id="studio-status"></div><button class="btn" id="studio-send">Send animation to Studio</button><p style="margin-top:8px;color:var(--muted)">1. Run codecanvas_bridge.py and use the page it opens.<br>2. In Studio, turn on the CodeCanvas Sync plugin.<br>3. Select a rig, then press Send.</p></div>
 <div class="ribbon" data-page="home">
   <div class="group"><div id="tools"><button class="btn tool" data-tool="select"><svg class="ic"><use href="#i-drag"/></svg>Drag</button><button class="btn tool" data-tool="translate"><svg class="ic"><use href="#i-move"/></svg>Move</button><button class="btn tool" data-tool="scale"><svg class="ic"><use href="#i-scale"/></svg>Scale</button><button class="btn tool on" data-tool="rotate"><svg class="ic"><use href="#i-rotate"/></svg>Rotate</button></div><small>Tools (keys 1–4)</small></div>
+  <div class="group engine-tools" id="godot-tools" hidden><div><button class="btn" id="godot-rest">Rest Pose</button><button class="btn" id="godot-bake">Bake Tracks</button></div><small>Godot Animation</small></div>
+  <div class="group engine-tools" id="blender-tools" hidden><div><label class="btn" style="cursor:pointer"><input type="checkbox" id="blender-autokey"> Auto Key</label><button class="btn" id="blender-duplicate">Duplicate Key</button><button class="btn" id="blender-bake">Bake Action</button></div><small>Blender Pose</small></div>
   <div class="group"><div><button class="btn" id="btn-capture"><svg class="ic"><use href="#i-key"/></svg>Add keyframe</button><button class="btn primary" id="btn-play"><svg class="ic"><use href="#i-play"/></svg>Play</button></div><small>Animation</small></div>
   <div class="group"><div><button class="btn" id="btn-undo"><svg class="ic"><use href="#i-undo"/></svg>Undo</button><button class="btn" id="btn-redo"><svg class="ic"><use href="#i-redo"/></svg>Redo</button><button class="btn" id="btn-pcopy"><svg class="ic"><use href="#i-copy"/></svg>Copy pose</button><button class="btn" id="btn-paste"><svg class="ic"><use href="#i-paste"/></svg>Paste</button><button class="btn" id="btn-mirror"><svg class="ic"><use href="#i-mirror"/></svg>Mirror</button></div><small>Edit</small></div>
   <div class="group"><div><label><input type="checkbox" id="onion"> Onion skin</label><select id="speed" class="pick"><option value="1">1x speed</option><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="2">2x</option></select></div><small>Preview</small></div>
@@ -225,8 +245,10 @@ body.js-mode .status-bar{position:relative;z-index:11;background:#13100b}</style
 <div id="kf-thumbs" hidden></div>
 <div id="chooser"><h1>CodeCanvas</h1><p>What are you animating?</p><div>
 <button class="btn" data-mode="js"><b>JS Animation</b><small>three.js code for a website or game</small></button>
-<button class="btn" data-mode="roblox"><b>Roblox Animation</b><small>Lua script and Studio sync</small></button></div></div>
-<div id="store" hidden><button class="btn" id="store-close" style="float:right">Close</button><h2>Animation Store</h2><p>Free and built in. Install puts one on your timeline.</p><div class="segmented" id="store-rig" style="width:160px"><button class="seg" data-r="r6">R6</button><button class="seg" data-r="r15">R15</button></div><div class="store-grid" id="store-grid"></div></div>
+<button class="btn" data-mode="roblox"><b>Roblox Animation</b><small>Lua script and Studio sync</small></button>
+<button class="btn" data-mode="godot"><b>Godot Animation</b><small>GDScript for a Godot character</small></button>
+<button class="btn" data-mode="blender"><b>Blender Animation</b><small>Python keyframes for an armature</small></button></div></div>
+<div id="store" hidden><button class="btn" id="store-close" style="float:right">Close</button><h2>Animation Store</h2><p>Free and built in. Install puts one on your timeline.</p><div class="segmented" id="store-rig" style="width:160px"><button class="seg" data-r="r6">R6</button><button class="seg" data-r="r15">R15</button></div><div class="segmented" id="store-category" style="width:260px;margin-top:10px"><button class="seg active" data-category="all">Animations</button><button class="seg" data-category="monster">Monster</button></div><div class="store-grid" id="store-grid"></div></div>
 <div id="project-menu" class="project-menu" hidden><div class="project-menu-title">Saved projects</div><div class="project-menu-actions"><button class="btn small" id="project-save-current">Save current</button><button class="btn small" id="project-new">New project</button></div><div id="project-list"></div></div>
 </div>
 
@@ -323,7 +345,18 @@ const robloxGroundMaterial=ground.material, robloxStageBackground=scene.backgrou
 const jsGrid=paint(g=>{g.fillStyle='#100d08';g.fillRect(0,0,64,64);g.strokeStyle='#a66a1c';g.lineWidth=2;g.strokeRect(1,1,62,62);g.strokeStyle='rgba(255,176,46,.22)';g.lineWidth=1;g.beginPath();g.moveTo(32,0);g.lineTo(32,64);g.moveTo(0,32);g.lineTo(64,32);g.stroke()});
 jsGrid.wrapS=jsGrid.wrapT=THREE.RepeatWrapping;jsGrid.repeat.set(40,40);jsGrid.anisotropy=8;
 const jsGroundMaterial=new THREE.MeshBasicMaterial({map:jsGrid,toneMapped:false});
-function applyStageTheme(){const js=mode==='js';ground.material=js?jsGroundMaterial:robloxGroundMaterial;scene.background=js?new THREE.Color(0x0c0905):robloxStageBackground;scene.fog=js?null:robloxStageFog}
+const godotGrid=paint(g=>{g.fillStyle='#222a34';g.fillRect(0,0,64,64);g.strokeStyle='rgba(91,151,196,.52)';g.lineWidth=2;g.strokeRect(1,1,62,62);g.strokeStyle='rgba(91,151,196,.2)';g.lineWidth=1;g.beginPath();g.moveTo(32,0);g.lineTo(32,64);g.moveTo(0,32);g.lineTo(64,32);g.stroke()});
+godotGrid.wrapS=godotGrid.wrapT=THREE.RepeatWrapping;godotGrid.repeat.set(40,40);godotGrid.anisotropy=8;
+const godotGroundMaterial=new THREE.MeshBasicMaterial({map:godotGrid,toneMapped:false});
+const blenderGrid=paint(g=>{g.fillStyle='#292a2d';g.fillRect(0,0,64,64);g.strokeStyle='rgba(174,177,181,.38)';g.lineWidth=2;g.strokeRect(1,1,62,62);g.strokeStyle='rgba(174,177,181,.15)';g.lineWidth=1;g.beginPath();g.moveTo(32,0);g.lineTo(32,64);g.moveTo(0,32);g.lineTo(64,32);g.stroke();g.strokeStyle='rgba(213,94,25,.55)';g.beginPath();g.moveTo(32,0);g.lineTo(32,64);g.stroke()});
+blenderGrid.wrapS=blenderGrid.wrapT=THREE.RepeatWrapping;blenderGrid.repeat.set(40,40);blenderGrid.anisotropy=8;
+const blenderGroundMaterial=new THREE.MeshBasicMaterial({map:blenderGrid,toneMapped:false});
+function applyStageTheme(){
+  if(mode==='roblox'){ground.material=robloxGroundMaterial;scene.background=robloxStageBackground;scene.fog=robloxStageFog;return}
+  const isGodot=mode==='godot', isBlender=mode==='blender';
+  ground.material=isGodot?godotGroundMaterial:isBlender?blenderGroundMaterial:jsGroundMaterial;
+  scene.background=new THREE.Color(isGodot?0x202832:isBlender?0x242629:0x0c0905);scene.fog=null;
+}
 
 
 // ── Character (hierarchical for R15) ──────────────
@@ -392,9 +425,9 @@ function build(rigType){
   buildPartList(); applyLook(); updateLua();
 }
 
-// JS mode shows a blocky see-through figure; Roblox mode keeps the colored one
+// Each engine mode gets its own rig presentation.
 function applyLook(){
-  const js=mode==='js';
+  const js=mode==='js', godot=mode==='godot', blender=mode==='blender';
   for(const id in parts){
     const m=parts[id].userData.mesh, d=m.userData;
     if(!d.edges){
@@ -403,10 +436,14 @@ function applyLook(){
       d.edges=new THREE.LineSegments(new THREE.EdgesGeometry(d.box), new THREE.LineBasicMaterial({color:0xd0d0d0}));
       d.edges.raycast=()=>{}; m.add(d.edges);
     }
-    m.geometry=js?d.box:d.round;
-    m.children.forEach(c=>c.visible=(c===d.edges)===js);
+    m.geometry=(js||blender)?d.box:d.round;
+    m.children.forEach(c=>c.visible=js?c===d.edges:c!==d.edges||(blender&&id===selected));
     Object.assign(m.material,{transparent:js, opacity:js?.5:1, depthWrite:!js, needsUpdate:true});
-    m.material.color.setHex(js?0x9a9a9a:d.color);
+    const godotColor=/Torso/.test(id)?0x377eb7:/Head/.test(id)?0x73b8e7:/Hand|Foot/.test(id)?0x42b7b2:0x4d94cc;
+    m.material.color.setHex(js?0x9a9a9a:godot?godotColor:blender?0x989a9e:d.color);
+    m.material.roughness=blender?.72:godot?.58:.45;
+    m.material.metalness=godot?.12:0.02;
+    if(d.edges){d.edges.material.color.setHex(blender&&id===selected?0xf18527:0x4b4d51);d.edges.visible=blender&&id===selected}
   }
 }
 function addFace(mesh, id){
@@ -470,8 +507,13 @@ function select(id){
   selected=id;
   if(id&&parts[id]){
     const m=parts[id].userData.mesh.material;
-    m.emissive.setHex(0x7c7c7c); m.emissiveIntensity=0.35;
+    m.emissive.setHex(mode==='godot'?0x1b6d9b:mode==='blender'?0x542707:0x7c7c7c);
+    m.emissiveIntensity=mode==='blender'?.65:.35;
   }
+  Object.entries(parts).forEach(([partId,joint])=>{
+    const edge=joint.userData.mesh.userData.edges;
+    if(edge){edge.visible=mode==='blender'&&partId===id;edge.material.color.setHex(0xf18527)}
+  });
   document.querySelectorAll('.part-item').forEach(el=>el.classList.toggle('active',el.dataset.id===id));
   document.getElementById('info-part').textContent=id||'None';
   fillInputs();
@@ -545,6 +587,8 @@ let keyframes = []; // {time, pose, thumb}
 let playhead = 0;   // seconds
 let playing = false;
 let selectedKf = -1;
+let blenderAutoKey = false;
+let pendingPoseChange = false;
 const duration = () => {
   if(!keyframes.length) return 0;
   const a=keyframes[0], b=keyframes[keyframes.length-1];
@@ -612,6 +656,30 @@ function poseAt(time){
     }
   }
   return keyframes[0].pose;
+}
+function bakeAnimation(engineName='Animation'){
+  if(keyframes.length<2){toast('Capture at least 2 poses first');return}
+  const start=keyframes[0].time, end=keyframes[keyframes.length-1].time;
+  const steps=Math.max(1,Math.min(2400,Math.ceil((end-start)*FPS())));
+  const baked=[];
+  for(let i=0;i<=steps;i++){
+    const t=i===steps?end:Math.min(end,start+i/FPS());
+    const pose=poseAt(t);
+    baked.push({time:+t.toFixed(4),pose:structuredClone(pose),ease:'linear'});
+  }
+  keyframes=baked; selectedKf=-1; playhead=start;
+  setPose(keyframes[0].pose); renderTimeline(); updateKfUI(); commit();
+  toast(engineName+' baked at '+FPS()+' FPS');
+}
+function duplicateKeyframe(){
+  if(selectedKf<0||!keyframes[selectedKf]){toast('Select a keyframe first');return}
+  const source=keyframes[selectedKf], step=1/FPS();
+  let time=source.time+step;
+  while(keyframes.some(k=>Math.abs(k.time-time)<0.001))time+=step;
+  const copy={time:+time.toFixed(4),pose:structuredClone(source.pose),ease:source.ease||'smooth',thumb:source.thumb};
+  keyframes.push(copy); keyframes.sort((a,b)=>a.time-b.time);
+  selectedKf=keyframes.indexOf(copy); playhead=copy.time; setPose(copy.pose);
+  renderTimeline(); updateKfUI(); commit(); toast('Key duplicated');
 }
 
 const span = () => frozen || Math.max(duration(), playhead, 2) + 1;
@@ -698,12 +766,125 @@ async function exportWebM(){
   rec.stop();
 }
 
+function engineFrameData(){
+  const n=v=>+v.toFixed(4);
+  return keyframes.map(k=>({t:n(k.time),e:k.ease||'smooth',y:n(k.pose.charY),p:Object.fromEntries(Object.entries(k.pose.parts).map(([id,{pos,rot,scl}])=>[id,[pos.x,pos.y,pos.z,rot.x,rot.y,rot.z,scl.x,scl.y,scl.z].map(n)]))}));
+}
+function godotScript(){
+  const frames=JSON.stringify(engineFrameData(),null,2);
+  const code=[
+    '# Godot 4 GDScript generated by CodeCanvas Studio',
+    '# Attach this script to a Node3D character root. Child Node3D names should match rig parts.',
+    'extends Node3D',
+    '',
+    'const LENGTH: float = '+duration().toFixed(4),
+    'const LOOP: bool = '+$('loop').checked,
+    'const FRAMES: Array = '+frames,
+    '',
+    '@export var play_on_ready := true',
+    'var elapsed := 0.0',
+    'var base_root_y := 0.0',
+    'var parts: Dictionary = {}',
+    'var base_pose: Dictionary = {}',
+    '',
+    'func _ready() -> void:',
+    '    base_root_y = position.y',
+    '    for part_name in FRAMES[0]["p"].keys():',
+    '        var node := find_child(part_name, true, false) as Node3D',
+    '        if node:',
+    '            parts[part_name] = node',
+    '            base_pose[part_name] = {"pos": node.position, "rot": node.rotation_degrees, "scale": node.scale}',
+    '',
+    'func _process(delta: float) -> void:',
+    '    if not play_on_ready:',
+    '        return',
+    '    elapsed += delta',
+    '    var now := fposmod(elapsed, LENGTH) if LOOP else minf(elapsed, LENGTH)',
+    '    var i := 0',
+    '    while i < FRAMES.size() - 2 and now >= FRAMES[i + 1]["t"]:',
+    '        i += 1',
+    '    var a: Dictionary = FRAMES[i]',
+    '    var b: Dictionary = FRAMES[i + 1]',
+    '    var u := clampf((now - a["t"]) / maxf(b["t"] - a["t"], 0.0001), 0.0, 1.0)',
+    '    if a["e"] == "smooth":',
+    '        u = u * u * (3.0 - 2.0 * u)',
+    '    elif a["e"] == "easeIn":',
+    '        u *= u',
+    '    elif a["e"] == "easeOut":',
+    '        u = 1.0 - (1.0 - u) * (1.0 - u)',
+    '    elif a["e"] == "hold":',
+    '        u = 0.0',
+    '    position.y = base_root_y + lerpf(a["y"], b["y"], u)',
+    '    for part_name in parts.keys():',
+    '        var node: Node3D = parts[part_name]',
+    '        var base: Dictionary = base_pose[part_name]',
+    '        var pa: Array = a["p"][part_name]',
+    '        var pb: Array = b["p"][part_name]',
+    '        node.position = base["pos"] + Vector3(lerpf(pa[0], pb[0], u), lerpf(pa[1], pb[1], u), lerpf(pa[2], pb[2], u))',
+    '        node.rotation_degrees = base["rot"] + Vector3(lerpf(pa[3], pb[3], u), lerpf(pa[4], pb[4], u), lerpf(pa[5], pb[5], u))',
+    '        node.scale = base["scale"] * Vector3(lerpf(pa[6], pb[6], u), lerpf(pa[7], pb[7], u), lerpf(pa[8], pb[8], u))'
+  ];
+  return code.join('\n')+'\n';
+}
+function blenderScript(){
+  const frames=JSON.stringify(engineFrameData(),null,2);
+  const root=rig==='r6'?'Torso':'LowerTorso';
+  const code=[
+    '# Blender Python generated by CodeCanvas Studio',
+    '# Select an Armature object, then run this from Blender\'s Scripting workspace.',
+    'import bpy',
+    'import json',
+    'import math',
+    'from mathutils import Euler, Vector',
+    '',
+    'FPS = 30',
+    'LENGTH = '+duration().toFixed(4),
+    'LOOP = '+($('loop').checked?'True':'False'),
+    'ROOT_BONE = '+JSON.stringify(root),
+    'FRAMES = json.loads(r\'\'\''+frames+'\'\'\')',
+    '',
+    'armature = bpy.context.active_object',
+    'if armature is None or armature.type != \'ARMATURE\':',
+    '    raise RuntimeError("Select the character Armature before running this script.")',
+    '',
+    'armature.animation_data_create()',
+    'action = bpy.data.actions.new("CodeCanvas Animation")',
+    'armature.animation_data.action = action',
+    'scene = bpy.context.scene',
+    'scene.render.fps = FPS',
+    'scene.frame_start = 1',
+    'scene.frame_end = max(1, round(LENGTH * FPS) + 1)',
+    '',
+    'for frame_data in FRAMES:',
+    '    frame_number = round(frame_data["t"] * FPS) + 1',
+    '    scene.frame_set(frame_number)',
+    '    for bone_name, values in frame_data["p"].items():',
+    '        bone = armature.pose.bones.get(bone_name)',
+    '        if bone is None:',
+    '            continue',
+    '        bone.rotation_mode = \'XYZ\'',
+    '        bone.location = Vector((values[0], values[1], values[2]))',
+    '        if bone_name == ROOT_BONE:',
+    '            bone.location.y += frame_data["y"]',
+    '        bone.rotation_euler = Euler(tuple(math.radians(v) for v in values[3:6]), \'XYZ\')',
+    '        bone.scale = Vector((values[6], values[7], values[8]))',
+    '        bone.keyframe_insert(data_path="location", frame=frame_number, group=bone_name)',
+    '        bone.keyframe_insert(data_path="rotation_euler", frame=frame_number, group=bone_name)',
+    '        bone.keyframe_insert(data_path="scale", frame=frame_number, group=bone_name)',
+    '',
+    'print(f"Created {action.name}: {len(FRAMES)} poses at {FPS} FPS; loop={LOOP}.")'
+  ];
+  return code.join('\n')+'\n';
+}
+
 // ── Lua ───────────────────────────────────────────
 function updateLua(){
   const out=document.getElementById('lua-out');
   if(ready) try{localStorage.setItem('codecanvas',JSON.stringify({rig,keyframes:keyframes.map(({time,pose,ease})=>({time,pose,ease}))}))}catch{}
-  if(keyframes.length<2){out.textContent=(mode==='js'?'//':'--')+' Capture at least 2 poses to generate a script';return}
+  if(keyframes.length<2){out.textContent=(mode==='js'||mode==='godot'||mode==='blender'?'//':'--')+' Capture at least 2 poses to generate a script';return}
   if(mode==='js'){out.textContent=jsModule();return}
+  if(mode==='godot'){out.textContent=godotScript();return}
+  if(mode==='blender'){out.textContent=blenderScript();return}
   const n=v=>+v.toFixed(4), rad=v=>n(v*Math.PI/180), root=rig==='r6'?'Torso':'LowerTorso';
   const rows=keyframes.map(k=>`  {t=${k.time}, e="${k.ease||'smooth'}", p={`+Object.entries(k.pose.parts).map(([id,{pos,rot}])=>
     `${id}={${n(-pos.x)},${n(pos.y+(id===root?k.pose.charY:0))},${n(-pos.z)},${rad(-rot.x)},${rad(rot.y)},${rad(-rot.z)}}`).join(', ')+`}},`);
@@ -838,13 +1019,25 @@ renderer.setAnimationLoop(() => { hero.update(clock.getElapsedTime()); renderer.
 <\/script>`;
 }
 function styleMode(){
-  document.querySelector('.sidebar.left .panel-title').textContent=mode==='js'?'animation.js':'Script';
-  document.querySelector('.sidebar.right .panel:first-child .panel-title').textContent=mode==='js'?'Scene graph':'Explorer';
+  document.querySelector('.sidebar.left .panel-title').textContent=mode==='js'?'animation.js':mode==='godot'?'animation.gd':mode==='blender'?'animation.py':'Script';
+  document.querySelector('.sidebar.right .panel:first-child .panel-title').textContent=mode==='blender'?'Outliner':mode==='godot'?'Scene':'Scene graph';
+  document.querySelector('.transform-grid .panel-title').textContent=mode==='godot'?'Inspector':mode==='blender'?'Item · Transform':'Properties';
+  document.querySelector('.tl-controls strong').textContent=mode==='godot'?'Animation Timeline':mode==='blender'?'Dope Sheet':mode==='js'?'Timeline':'Animation Editor';
+  $('godot-tools').hidden=mode!=='godot'; $('blender-tools').hidden=mode!=='blender';
+  const navLabels=mode==='godot'?['Scene','Animation','Script']:mode==='blender'?['Layout','Animation','Scripting']:['Home','Avatar','Export'];
+  document.querySelectorAll('.tabs button[data-tab]').forEach((b,i)=>b.textContent=navLabels[i]||b.textContent);
+  const brand=document.querySelector('.tabs>b');
+  if(brand)brand.textContent=mode==='godot'?'CodeCanvas • Godot':mode==='blender'?'CodeCanvas • Blender':'CodeCanvas Studio';
   applyStageTheme(); resize();
 }
 function setMode(m){
-  mode=m; document.body.classList.toggle('js-mode',m==='js');
-  document.querySelectorAll('#rig-type .seg, #store-rig .seg').forEach(b=>{const r=b.dataset.rig||b.dataset.r; b.textContent=m==='js'?(r==='r6'?'6 parts':'15 parts'):r.toUpperCase()});
+  mode=m;
+  const codeMode=m!=='roblox';
+  document.body.classList.toggle('js-mode',codeMode);
+  document.body.classList.toggle('nonjs-code-mode',codeMode&&m!=='js');
+  document.body.classList.toggle('godot-mode',m==='godot');
+  document.body.classList.toggle('blender-mode',m==='blender');
+  document.querySelectorAll('#rig-type .seg, #store-rig .seg').forEach(b=>{const r=b.dataset.rig||b.dataset.r; b.textContent=codeMode?(r==='r6'?'6 parts':'15 parts'):r.toUpperCase()});
   document.getElementById('chooser').hidden=true; applyLook(); styleMode(); updateLua();
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
@@ -879,10 +1072,16 @@ document.querySelectorAll('#rig-type .seg').forEach(btn=>{
     u.scl.x=+document.getElementById('scl-x').value||1; u.scl.y=+document.getElementById('scl-y').value||1; u.scl.z=+document.getElementById('scl-z').value||1;
     applyT(selected); updateLua();
   };
+  document.getElementById(id).onchange=()=>{if(blenderAutoKey)captureFrame(playhead)};
 });
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{PRESETS[b.dataset.preset]?.();updateLua();if(selected)select(selected)});
 
 document.getElementById('btn-capture').onclick=()=>captureFrame();
+document.getElementById('godot-rest').onclick=()=>{resetParts();captureFrame(playhead)};
+document.getElementById('godot-bake').onclick=()=>bakeAnimation('Godot tracks');
+document.getElementById('blender-bake').onclick=()=>bakeAnimation('Blender action');
+document.getElementById('blender-duplicate').onclick=duplicateKeyframe;
+document.getElementById('blender-autokey').onchange=e=>{blenderAutoKey=e.target.checked;toast(blenderAutoKey?'Auto Key enabled':'Auto Key disabled')};
 document.getElementById('btn-clear-kf').onclick=()=>{if(confirm('Clear all keyframes?')){keyframes=[];selectedKf=-1;renderTimeline();updateKfUI();updateLua()}};
 document.getElementById('btn-tl-del').onclick=()=>{
   if(selectedKf<0)return;
@@ -907,7 +1106,8 @@ document.getElementById('btn-export-webm').onclick=exportWebM;
 document.getElementById('btn-copy').onclick=()=>{navigator.clipboard.writeText(document.getElementById('lua-out').textContent);toast('Copied')};
 document.getElementById('btn-export-lua').onclick=()=>{
   const blob=new Blob([document.getElementById('lua-out').textContent],{type:'text/plain'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=mode==='js'?'animation.js':'codecanvas.lua';a.click();
+  const fileName=mode==='js'?'animation.js':mode==='godot'?'animation.gd':mode==='blender'?'animation.py':'codecanvas.lua';
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fileName;a.click();
 };
 
 // Keyboard shortcuts
@@ -960,7 +1160,7 @@ canvas.addEventListener('pointermove', e=>{
   orbit.theta-=(e.clientX-lx)*0.008; orbit.phi=Math.max(0.15,Math.min(Math.PI-0.15,orbit.phi+(e.clientY-ly)*0.008));
   lx=e.clientX; ly=e.clientY; updateCam();
 });
-canvas.addEventListener('pointerup', ()=>{drag=posing=false; updateLua()});
+canvas.addEventListener('pointerup', ()=>{const didPose=posing;drag=posing=false;updateLua();if(blenderAutoKey&&didPose)captureFrame(playhead)});
 canvas.addEventListener('wheel', e=>{e.preventDefault();orbit.radius=Math.max(3,Math.min(20,orbit.radius+e.deltaY*0.01));updateCam()},{passive:false});
 
 // Timeline: drag to scrub, drag a diamond to retime
@@ -1169,6 +1369,22 @@ function library(r6){
     idle:{name:'Idle',ease:'smooth',loop:true,f:[[0,calm],[1,breathe,.05],[2,calm]]},
     punch:{name:'Punch',ease:'easeOut',loop:false,f:[[0,guard],[.25,{ra:[35,0,0],la:[-45,0,0],t:[0,-15,0]}],[.4,hit],[.55,hit],[.9,guard]]},
     jump:{name:'Jump',ease:'smooth',loop:false,f:[[0,{}],[.25,arms(30,8),-.2],[.6,air,1.6],[1,{}]]},
+    monsterCrawl:{name:'Monster Crawl',ease:'linear',loop:true,f:[[0,{t:[22,0,0],head:[10,0,0],la:[-55,0,-20],ra:[-55,0,20],ll:[45,0,0],rl:[45,0,0]}],[.25,{t:[26,0,-8],head:[8,0,-10],la:[-35,0,-35],ra:[-60,0,15],ll:[28,0,0],rl:[55,0,0]},.04],[.5,{t:[22,0,0],head:[10,0,0],la:[-60,0,15],ra:[-35,0,-35],ll:[55,0,0],rl:[28,0,0]}],[.75,{t:[26,0,8],head:[8,0,10],la:[-60,0,-15],ra:[-35,0,35],ll:[28,0,0],rl:[55,0,0]},.04],[1,{t:[22,0,0],head:[10,0,0],la:[-55,0,-20],ra:[-55,0,20],ll:[45,0,0],rl:[45,0,0]}]]},
+    monsterStalk:{name:'Monster Stalk',ease:'linear',loop:true,f:[[0,{t:[18,0,0],head:[8,0,0],la:[-38,0,-38],ra:[-38,0,38],ll:[25,0,0],rl:[25,0,0]}],[.25,{t:[20,0,-8],head:[6,0,-10],la:[-32,0,-30],ra:[-42,0,30],ll:[-15,0,0],rl:[18,0,0]},.03],[.5,{t:[18,0,0],head:[10,0,0],la:[-42,0,-30],ra:[-30,0,28],ll:[20,0,0],rl:[-15,0,0]}],[.75,{t:[20,0,8],head:[6,0,10],la:[-42,0,-30],ra:[-30,0,28],ll:[18,0,0],rl:[-15,0,0]},.03],[1,{t:[18,0,0],head:[8,0,0],la:[-38,0,-38],ra:[-38,0,38],ll:[25,0,0],rl:[25,0,0]}]]},
+    monsterRoar:{name:'Monster Roar',ease:'smooth',loop:false,f:[[0,guard],[.25,{t:[-12,0,0],head:[-22,0,0],la:[-45,0,80],ra:[-45,0,-80],ll:[-12,0,0],rl:[-12,0,0]}],[.72,{t:[-18,0,0],head:[-28,0,0],la:[-18,0,145],ra:[-18,0,-145],ll:[-24,0,0],rl:[-24,0,0]},.08],[1,{}]]},
+    monsterSwipe:{name:'Monster Swipe',ease:'smooth',loop:false,f:[[0,guard],[.2,{t:[-10,0,-18],head:[5,0,12],la:[-35,0,30],ra:[-60,0,-70],ll:[15,0,0],rl:[-15,0,0]}],[.43,{t:[10,0,24],head:[-5,0,-15],la:[-20,0,25],ra:[-105,0,25],ll:[-20,0,0],rl:[20,0,0]}],[.62,{t:[5,0,12],head:[-3,0,-8],la:[-30,0,15],ra:[-80,0,5],ll:[-10,0,0],rl:[10,0,0]}],[.9,{}]]},
+    monsterLunge:{name:'Monster Lunge',ease:'smooth',loop:false,f:[[0,{t:[14,0,0],head:[10,0,0],la:[-40,0,-25],ra:[-40,0,25],ll:[35,0,0],rl:[35,0,0]}],[.22,{t:[28,0,0],head:[-4,0,0],la:[-15,0,-50],ra:[-15,0,50],ll:[-35,0,0],rl:[-35,0,0]}],[.48,{t:[-12,0,0],head:[-10,0,0],la:[-90,0,-30],ra:[-90,0,30],ll:[-20,0,0],rl:[-20,0,0]},.3],[.7,{t:[10,0,0],head:[8,0,0],la:[-50,0,-20],ra:[-50,0,20],ll:[25,0,0],rl:[25,0,0]},.08],[1,{}]]},
+    monsterCrawl:{name:'Monster Crawl',ease:'linear',loop:true,f:[[0,{t:[20,0,0],head:[12,0,0],la:[-50,0,0],ra:[-50,0,0],ll:[50,0,0],rl:[50,0,0]}],[.25,{t:[24,0,0],head:[10,0,-8],la:[-35,0,-25],ra:[-60,0,20],ll:[30,0,0],rl:[55,0,0]},.04],[.5,{t:[20,0,0],head:[12,0,0],la:[-60,0,0],ra:[-35,0,0],ll:[55,0,0],rl:[30,0,0]}],[.75,{t:[24,0,0],head:[10,0,8],la:[-60,0,-20],ra:[-35,0,25],ll:[30,0,0],rl:[55,0,0]},.04],[1,{t:[20,0,0],head:[12,0,0],la:[-50,0,0],ra:[-50,0,0],ll:[50,0,0],rl:[50,0,0]}]]},
+    monsterStalk:{name:'Monster Stalk',ease:'linear',loop:true,f:[[0,{t:[18,0,0],head:[8,0,0],la:[-35,0,-35],ra:[-35,0,35],ll:[25,0,0],rl:[25,0,0]}],[.25,{t:[20,0,-5],head:[6,0,-9],la:[-30,0,-28],ra:[-42,0,30],ll:[-15,0,0],rl:[18,0,0]},.03],[.5,{t:[18,0,0],head:[10,0,0],la:[-42,0,-30],ra:[-30,0,28],ll:[20,0,0],rl:[-15,0,0]}],[.75,{t:[20,0,5],head:[6,0,9],la:[-42,0,-30],ra:[-30,0,28],ll:[18,0,0],rl:[-15,0,0]},.03],[1,{t:[18,0,0],head:[8,0,0],la:[-35,0,-35],ra:[-35,0,35],ll:[25,0,0],rl:[25,0,0]}]]},
+    monsterRoar:{name:'Monster Roar',ease:'smooth',loop:false,f:[[0,guard],[.24,{t:[-10,0,0],head:[-22,0,0],la:[-45,0,80],ra:[-45,0,-80],ll:[-15,0,0],rl:[-15,0,0]}],[.72,{t:[-16,0,0],head:[-28,0,0],la:[-20,0,140],ra:[-20,0,-140],ll:[-25,0,0],rl:[-25,0,0]},.08],[1,{}]]},
+    monsterSwipe:{name:'Monster Swipe',ease:'smooth',loop:false,f:[[0,guard],[.2,{t:[-8,0,-18],head:[5,0,12],la:[-35,0,30],ra:[-60,0,-70],ll:[15,0,0],rl:[-15,0,0]}],[.43,{t:[8,0,24],head:[-5,0,-15],la:[-20,0,25],ra:[-105,0,25],ll:[-20,0,0],rl:[20,0,0]}],[.62,{t:[4,0,12],head:[-2,0,-8],la:[-30,0,15],ra:[-80,0,5],ll:[-10,0,0],rl:[10,0,0]}],[.9,{}]]},
+    monsterLunge:{name:'Monster Lunge',ease:'smooth',loop:false,f:[[0,{t:[14,0,0],head:[10,0,0],la:[-40,0,-25],ra:[-40,0,25],ll:[35,0,0],rl:[35,0,0]}],[.22,{t:[28,0,0],head:[-4,0,0],la:[-15,0,-50],ra:[-15,0,50],ll:[-35,0,0],rl:[-35,0,0]}],[.48,{t:[-12,0,0],head:[-10,0,0],la:[-90,0,-30],ra:[-90,0,30],ll:[-20,0,0],rl:[-20,0,0]},.3],[.7,{t:[10,0,0],head:[8,0,0],la:[-50,0,-20],ra:[-50,0,20],ll:[25,0,0],rl:[25,0,0]},.08],[1,{}]]},
+    monsterRun:{name:'Monster Run',ease:'linear',loop:true,f:[[0,{t:[-8,0,0],head:[-8,0,0],la:[-25,0,-35],ra:[-25,0,35],ll:[-40,0,0],rl:[40,0,0]}],[.25,{t:[-5,0,8],head:[-4,0,-8],la:[-48,0,-22],ra:[-8,0,45],ll:[0,0,0],rl:[55,0,0]},.12],[.5,{t:[-8,0,0],head:[-8,0,0],la:[-25,0,35],ra:[-25,0,-35],ll:[40,0,0],rl:[-40,0,0]}],[.75,{t:[-5,0,-8],head:[-4,0,8],la:[-8,0,-45],ra:[-48,0,22],ll:[55,0,0],rl:[0,0,0]},.12],[1,{t:[-8,0,0],head:[-8,0,0],la:[-25,0,-35],ra:[-25,0,35],ll:[-40,0,0],rl:[40,0,0]}]]},
+    monsterBite:{name:'Monster Bite',ease:'smooth',loop:false,f:[[0,{t:[12,0,0],head:[12,0,0],la:[-35,0,-35],ra:[-35,0,35],ll:[12,0,0],rl:[12,0,0]}],[.22,{t:[22,0,0],head:[-5,0,0],la:[-18,0,-50],ra:[-18,0,50],ll:[-12,0,0],rl:[-12,0,0]}],[.4,{t:[-20,0,0],head:[-34,0,0],la:[-10,0,-35],ra:[-10,0,35],ll:[-20,0,0],rl:[-20,0,0]},.05],[.6,{t:[-14,0,0],head:[-22,0,0],la:[-32,0,-25],ra:[-32,0,25],ll:[-8,0,0],rl:[-8,0,0]}],[.9,{}]]},
+    monsterPounce:{name:'Monster Pounce',ease:'smooth',loop:false,f:[[0,{t:[20,0,0],head:[8,0,0],la:[-48,0,-40],ra:[-48,0,40],ll:[35,0,0],rl:[35,0,0]}],[.2,{t:[-10,0,0],head:[-4,0,0],la:[15,0,-55],ra:[15,0,55],ll:[-40,0,0],rl:[-40,0,0]},-.12],[.42,{t:[10,0,0],head:[-12,0,0],la:[-92,0,-30],ra:[-92,0,30],ll:[-25,0,0],rl:[-25,0,0]},.85],[.65,{t:[24,0,0],head:[-14,0,0],la:[-112,0,-24],ra:[-112,0,24],ll:[-22,0,0],rl:[-22,0,0]},.55],[.82,{t:[-18,0,0],head:[-24,0,0],la:[-40,0,-20],ra:[-40,0,20],ll:[-12,0,0],rl:[-12,0,0]},.08],[1,{}]]},
+    monsterCombo:{name:'Monster Claw Combo',ease:'smooth',loop:false,f:[[0,guard],[.2,{t:[-8,0,-18],head:[5,0,12],la:[-35,0,30],ra:[-60,0,-70],ll:[15,0,0],rl:[-15,0,0]}],[.42,{t:[12,0,24],head:[-8,0,-12],la:[-20,0,25],ra:[-108,0,24],ll:[-16,0,0],rl:[18,0,0]}],[.62,{t:[-14,0,-26],head:[8,0,18],la:[-58,0,70],ra:[-35,0,-18],ll:[18,0,0],rl:[-18,0,0]}],[.8,{t:[18,0,28],head:[-10,0,-18],la:[-108,0,-20],ra:[-25,0,38],ll:[-18,0,0],rl:[22,0,0]}],[1,{}]]},
+    monsterStagger:{name:'Monster Stagger',ease:'smooth',loop:false,f:[[0,{}],[.12,{t:[-12,0,24],head:[14,0,-18],la:[-70,0,55],ra:[-10,0,-45],ll:[18,0,0],rl:[-20,0,0]},.04],[.3,{t:[15,0,-26],head:[-12,0,20],la:[-12,0,42],ra:[-72,0,-62],ll:[-18,0,0],rl:[22,0,0]}],[.52,{t:[-12,0,18],head:[8,0,-16],la:[-62,0,55],ra:[-18,0,-50],ll:[14,0,0],rl:[-16,0,0]},-.08],[.76,{t:[8,0,-12],head:[-5,0,10],la:[-30,0,34],ra:[-38,0,-30],ll:[-8,0,0],rl:[10,0,0]}],[1,{}]]},
+    monsterDeath:{name:'Monster Collapse',ease:'smooth',loop:false,f:[[0,{}],[.18,{t:[-16,0,18],head:[12,0,-16],la:[-70,0,38],ra:[-15,0,-48],ll:[18,0,0],rl:[-18,0,0]}],[.42,{t:[28,0,40],head:[24,0,-28],la:[-45,0,90],ra:[-65,0,-70],ll:[-45,0,0],rl:[22,0,0]},-.2],[.7,{t:[22,0,55],head:[-8,0,-30],la:[-10,0,120],ra:[-40,0,-105],ll:[-38,0,0],rl:[22,0,0]},-.48],[1,{t:[18,0,54],head:[-10,0,-30],la:[-12,0,118],ra:[-42,0,-100],ll:[-40,0,0],rl:[20,0,0]},-.5]]},
     knockdown:{name:'Knockdown',ease:'linear',loop:false,f:knockFrames(true)},
   };
   const full=p=>({lower:[0,0,0],t:[0,0,0],head:[0,0,0],la:[0,0,0],lla:[0,0,0],lh:[0,0,0],ra:[0,0,0],rla:[0,0,0],rh:[0,0,0],ll:[0,0,0],lll:[0,0,0],lf:[0,0,0],rl:[0,0,0],rll:[0,0,0],rf:[0,0,0],...p});
@@ -1233,6 +1449,24 @@ function library(r6){
       ll:[1.5*weight,0,0],lll:[5+1.5*b,0,0],lf:[-1*b,0,0],
       rl:[-1.5*weight,0,0],rll:[5+1.5*b,0,0],rf:[-1*b,0,0]},.015+.02*(1-b)];
   });
+  const monsterCrawlR=cycle(1.6,40,u=>{
+    const p=2*Math.PI*u,s=Math.sin(p),c=Math.cos(p),a=Math.max(0,s),b=Math.max(0,-s);
+    return [{lower:[20+3*c,0,7*s],t:[22+5*c,0,9*s],head:[12-4*c,0,-12*s],
+      la:[-44-14*s,0,-32-8*c],lla:[-54+14*s,0,0],lh:[0,0,-20+8*s],ra:[-44+14*s,0,32+8*c],rla:[-54-14*s,0,0],rh:[0,0,20+8*s],
+      ll:[30+28*s,0,0],lll:[27*b,0,0],lf:[-12*b,0,7*b],rl:[30-28*s,0,0],rll:[27*a,0,0],rf:[-12*a,0,-7*a]},.045*(1+c)];
+  });
+  const monsterStalkR=cycle(2.2,40,u=>{
+    const p=2*Math.PI*u,s=Math.sin(p),c=Math.cos(p),a=Math.max(0,s),b=Math.max(0,-s);
+    return [{lower:[14+3*c,0,4*s],t:[19+3*c,0,6*s],head:[8+3*c,0,-11*s],
+      la:[-38-8*s,0,-42-3*c],lla:[-34+6*s,0,0],lh:[0,0,-20],ra:[-38+8*s,0,42+3*c],rla:[-34+6*s,0,0],rh:[0,0,20],
+      ll:[22*s,0,0],lll:[12*b,0,0],lf:[-4*b,0,0],rl:[-22*s,0,0],rll:[12*a,0,0],rf:[-4*a,0,0]},.024*(1+c)];
+  });
+  const monsterRunR=cycle(.92,36,u=>{
+    const p=2*Math.PI*u,s=Math.sin(p),c=Math.cos(p),a=Math.max(0,s),b=Math.max(0,-s);
+    return [{lower:[-5+5*c,0,9*s],t:[8+7*c,0,12*s],head:[-8-4*c,0,-8*s],
+      la:[-28-28*s,0,-30-8*c],lla:[-35+16*b,0,0],lh:[0,0,-18+10*s],ra:[-28+28*s,0,30+8*c],rla:[-35+16*a,0,0],rh:[0,0,18+10*s],
+      ll:[-42*s,0,0],lll:[38*a,0,0],lf:[-18*a,0,0],rl:[42*s,0,0],rll:[38*b,0,0],rf:[-18*b,0,0]},.07*(1-c)];
+  });
   return {
     walk:{name:'Walk cycle',ease:'linear',loop:true,f:walkR},
     ninjaRun:{name:'Ninja Run',ease:'linear',loop:true,f:ninjaFrames(false)},
@@ -1253,6 +1487,61 @@ function library(r6){
       [.38,full({lower:[-8,0,0],t:[-8,0,0],head:[8,0,0],la:[0,0,150],lla:[-20,0,0],lh:[0,0,12],ra:[0,0,-150],rla:[-20,0,0],rh:[0,0,-12],ll:[-18,0,0],rl:[-18,0,0],lll:[42,0,0],rll:[42,0,0],lf:[-10,0,0],rf:[-10,0,0]}),1.6],
       [.62,full({lower:[-5,0,0],t:[-5,0,0],head:[5,0,0],la:[0,0,135],lla:[-18,0,0],ra:[0,0,-135],rla:[-18,0,0],ll:[-12,0,0],rl:[-12,0,0],lll:[30,0,0],rll:[30,0,0],lf:[-8,0,0],rf:[-8,0,0]}),1.2],
       [.82,full({lower:[12,0,0],t:[10,0,0],head:[-5,0,0],la:[0,0,18],ra:[0,0,-18],ll:[30,0,0],rl:[30,0,0],lll:[22,0,0],rll:[22,0,0],lf:[10,0,0],rf:[10,0,0]}),-.12],[1,full({})]
+    ])},
+    monsterCrawl:{name:'Monster Crawl',ease:'linear',loop:true,f:monsterCrawlR},
+    monsterStalk:{name:'Monster Stalk',ease:'linear',loop:true,f:monsterStalkR},
+    monsterRun:{name:'Monster Run',ease:'linear',loop:true,f:monsterRunR},
+    monsterRoar:{name:'Monster Roar',ease:'smooth',loop:false,f:addFrames([
+      [0,full({lower:[4,0,0],t:[8,0,0],head:[12,0,0],la:[-25,0,-45],lla:[-35,0,0],ra:[-25,0,45],rla:[-35,0,0],ll:[-8,0,0],rl:[-8,0,0]})],
+      [.24,full({lower:[-5,0,0],t:[-12,0,0],head:[-22,0,0],la:[-45,0,85],lla:[-28,0,0],lh:[0,0,-10],ra:[-45,0,-85],rla:[-28,0,0],rh:[0,0,10],ll:[-15,0,0],rl:[-15,0,0]})],
+      [.72,full({lower:[-8,0,0],t:[-18,0,0],head:[-28,0,0],la:[-18,0,145],lla:[-20,0,0],ra:[-18,0,-145],rla:[-20,0,0],ll:[-24,0,0],rl:[-24,0,0],lll:[8,0,0],rll:[8,0,0]}),.08],
+      [1,full({})]
+    ])},
+    monsterSwipe:{name:'Monster Swipe',ease:'smooth',loop:false,f:addFrames([
+      [0,full({lower:[-5,0,-8],t:[-8,0,-12],head:[5,0,8],la:[-25,0,30],lla:[-50,0,0],ra:[-45,0,-60],rla:[-55,0,0],ll:[12,0,0],rl:[-12,0,0]})],
+      [.2,full({lower:[-8,0,-16],t:[-12,0,-20],head:[6,0,14],la:[-30,0,28],lla:[-55,0,0],ra:[-62,0,-78],rla:[-60,0,0],ll:[16,0,0],rl:[-16,0,0]})],
+      [.43,full({lower:[8,0,18],t:[14,0,24],head:[-8,0,-16],la:[-20,0,28],lla:[-35,0,0],ra:[-112,0,25],rla:[15,0,0],ll:[-22,0,0],rl:[20,0,0],lll:[10,0,0],rll:[18,0,0]})],
+      [.62,full({lower:[5,0,10],t:[8,0,13],head:[-4,0,-8],la:[-28,0,18],lla:[-32,0,0],ra:[-78,0,4],rla:[-10,0,0],ll:[-10,0,0],rl:[12,0,0]})],
+      [.9,full({})]
+    ])},
+    monsterLunge:{name:'Monster Lunge',ease:'smooth',loop:false,f:addFrames([
+      [0,full({lower:[12,0,0],t:[18,0,0],head:[10,0,0],la:[-38,0,-35],lla:[-38,0,0],ra:[-38,0,35],rla:[-38,0,0],ll:[30,0,0],rl:[30,0,0]})],
+      [.22,full({lower:[18,0,0],t:[28,0,0],head:[-3,0,0],la:[-12,0,-55],lla:[-20,0,0],ra:[-12,0,55],rla:[-20,0,0],ll:[-28,0,0],rl:[-28,0,0],lll:[20,0,0],rll:[20,0,0]})],
+      [.48,full({lower:[-8,0,0],t:[-12,0,0],head:[-12,0,0],la:[-92,0,-35],lla:[8,0,0],ra:[-92,0,35],rla:[8,0,0],ll:[-18,0,0],rl:[-18,0,0],lf:[-10,0,0],rf:[-10,0,0]}),.32],
+      [.7,full({lower:[8,0,0],t:[12,0,0],head:[8,0,0],la:[-48,0,-24],lla:[-34,0,0],ra:[-48,0,24],rla:[-34,0,0],ll:[24,0,0],rl:[24,0,0]}),.06],
+      [1,full({})]
+    ])},
+    monsterBite:{name:'Monster Bite',ease:'smooth',loop:false,f:addFrames([
+      [0,full({lower:[8,0,0],t:[14,0,0],head:[8,0,0],la:[-36,0,-32],lla:[-40,0,0],ra:[-36,0,32],rla:[-40,0,0],ll:[15,0,0],rl:[15,0,0]})],
+      [.22,full({lower:[12,0,0],t:[24,0,0],head:[-4,0,0],la:[-20,0,-52],lla:[-24,0,0],ra:[-20,0,52],rla:[-24,0,0],ll:[-12,0,0],rl:[-12,0,0]})],
+      [.38,full({lower:[-10,0,0],t:[-22,0,0],head:[-34,0,0],la:[-12,0,-38],lla:[-18,0,0],lh:[0,0,-16],ra:[-12,0,38],rla:[-18,0,0],rh:[0,0,16],ll:[-20,0,0],rl:[-20,0,0],lll:[15,0,0],rll:[15,0,0]}),.06],
+      [.55,full({lower:[-6,0,0],t:[-14,0,0],head:[-20,0,0],la:[-35,0,-28],lla:[-25,0,0],ra:[-35,0,28],rla:[-25,0,0],ll:[-8,0,0],rl:[-8,0,0]})],[.82,full({})]
+    ])},
+    monsterPounce:{name:'Monster Pounce',ease:'smooth',loop:false,f:addFrames([
+      [0,full({lower:[14,0,0],t:[20,0,0],head:[8,0,0],la:[-48,0,-40],lla:[-42,0,0],ra:[-48,0,40],rla:[-42,0,0],ll:[35,0,0],rl:[35,0,0],lll:[28,0,0],rll:[28,0,0]})],
+      [.2,full({lower:[-8,0,0],t:[-10,0,0],head:[-4,0,0],la:[15,0,-55],lla:[-18,0,0],ra:[15,0,55],rla:[-18,0,0],ll:[-40,0,0],rl:[-40,0,0],lll:[50,0,0],rll:[50,0,0]}),-.12],
+      [.42,full({lower:[-5,0,0],t:[10,0,0],head:[-12,0,0],la:[-92,0,-30],lla:[-12,0,0],lh:[0,0,-12],ra:[-92,0,30],rla:[-12,0,0],rh:[0,0,12],ll:[-25,0,0],rl:[-25,0,0],lll:[42,0,0],rll:[42,0,0],lf:[-12,0,0],rf:[-12,0,0]}),.85],
+      [.65,full({lower:[8,0,0],t:[24,0,0],head:[-14,0,0],la:[-112,0,-24],lla:[12,0,0],ra:[-112,0,24],rla:[12,0,0],ll:[-22,0,0],rl:[-22,0,0],lll:[35,0,0],rll:[35,0,0]}),.55],
+      [.8,full({lower:[-8,0,0],t:[-18,0,0],head:[-24,0,0],la:[-40,0,-20],lla:[-20,0,0],ra:[-40,0,20],rla:[-20,0,0],ll:[-12,0,0],rl:[-12,0,0]}),.08],[1,full({})]
+    ])},
+    monsterCombo:{name:'Monster Claw Combo',ease:'smooth',loop:false,f:addFrames([
+      [0,full({lower:[-4,0,-12],t:[-8,0,-16],head:[4,0,10],la:[-32,0,24],lla:[-48,0,0],ra:[-52,0,-58],rla:[-48,0,0],ll:[12,0,0],rl:[-12,0,0]})],
+      [.22,full({lower:[6,0,18],t:[15,0,24],head:[-8,0,-12],la:[-22,0,28],lla:[-28,0,0],ra:[-108,0,24],rla:[12,0,0],ll:[-16,0,0],rl:[18,0,0],lll:[8,0,0]})],
+      [.43,full({lower:[-7,0,-20],t:[-14,0,-26],head:[8,0,18],la:[-58,0,70],lla:[-50,0,0],ra:[-35,0,-18],rla:[-35,0,0],ll:[18,0,0],rl:[-18,0,0]})],
+      [.64,full({lower:[8,0,20],t:[18,0,28],head:[-10,0,-18],la:[-108,0,-20],lla:[15,0,0],ra:[-25,0,38],rla:[-30,0,0],ll:[-18,0,0],rl:[22,0,0],rll:[12,0,0]})],
+      [.78,full({lower:[-2,0,6],t:[-4,0,8],head:[4,0,-5],la:[-65,0,22],lla:[-32,0,0],ra:[-62,0,-20],rla:[-34,0,0],ll:[8,0,0],rl:[-8,0,0]})],[1,full({})]
+    ])},
+    monsterStagger:{name:'Monster Stagger',ease:'smooth',loop:false,f:addFrames([
+      [0,full({})],[.12,full({lower:[-8,0,18],t:[-12,0,24],head:[14,0,-18],la:[-70,0,55],lla:[-18,0,0],ra:[-10,0,-45],rla:[-50,0,0],ll:[18,0,0],rl:[-20,0,0]}),.04],
+      [.3,full({lower:[8,0,-20],t:[15,0,-26],head:[-12,0,20],la:[-12,0,42],lla:[-46,0,0],ra:[-72,0,-62],rla:[-16,0,0],ll:[-18,0,0],rl:[22,0,0]})],
+      [.52,full({lower:[-5,0,15],t:[-12,0,18],head:[8,0,-16],la:[-62,0,55],lla:[-20,0,0],ra:[-18,0,-50],rla:[-44,0,0],ll:[14,0,0],rl:[-16,0,0]}),-.08],
+      [.76,full({lower:[4,0,-8],t:[8,0,-12],head:[-5,0,10],la:[-30,0,34],lla:[-32,0,0],ra:[-38,0,-30],rla:[-28,0,0],ll:[-8,0,0],rl:[10,0,0]})],[1,full({})]
+    ])},
+    monsterDeath:{name:'Monster Collapse',ease:'smooth',loop:false,f:addFrames([
+      [0,full({})],[.18,full({lower:[-8,0,12],t:[-16,0,18],head:[12,0,-16],la:[-70,0,38],lla:[-18,0,0],ra:[-15,0,-48],rla:[-50,0,0],ll:[18,0,0],rl:[-18,0,0]})],
+      [.42,full({lower:[18,0,32],t:[28,0,40],head:[24,0,-28],la:[-45,0,90],lla:[-15,0,0],ra:[-65,0,-70],rla:[-22,0,0],ll:[-45,0,0],rl:[22,0,0],lll:[45,0,0],rll:[10,0,0]}),-.2],
+      [.7,full({lower:[70,0,82],t:[22,0,55],head:[-8,0,-30],la:[-10,0,120],lla:[-10,0,0],ra:[-40,0,-105],rla:[-12,0,0],ll:[-38,0,0],rl:[22,0,0],lll:[55,0,0],rll:[14,0,0]}),-.48],
+      [1,full({lower:[74,0,88],t:[18,0,54],head:[-10,0,-30],la:[-12,0,118],lla:[-12,0,0],ra:[-42,0,-100],rla:[-10,0,0],ll:[-40,0,0],rl:[20,0,0],lll:[50,0,0],rll:[12,0,0]}),-.5]
     ])},
     knockdown:{name:'Knockdown',ease:'linear',loop:false,f:knockFrames(false)},
   };
@@ -1279,7 +1568,7 @@ function loadAnim(key,type=rig){
 }
 
 // Store previews: a gray see-through figure for each animation
-let studio3d=null, storeRig='r6', storeFrame=0;
+let studio3d=null, storeRig='r6', storeCategory='all', storeFrame=0;
 function makeStage(){
   const r=new THREE.WebGLRenderer({alpha:true,antialias:true}); r.setSize(180,180,false);
   const cam=new THREE.PerspectiveCamera(42,1,.1,50); cam.position.set(8,3,8.5); cam.lookAt(0,.5,0);
@@ -1332,21 +1621,27 @@ function drawStore(now){
   }
 }
 function closeStore(){$('store').hidden=true; cancelAnimationFrame(storeFrame)}
-function openStore(){
-  if(!$('store').hidden)return;
-  if(playing)togglePlay();
-  studio3d??=makeStage(); storeRig=rig; markStoreRig();
+function renderStoreCards(){
   const grid=$('store-grid'); grid.innerHTML='';
-  for(const [key,a] of Object.entries(library(true))){
+  const lib=library(storeRig==='r6');
+  for(const [key,a] of Object.entries(lib)){
+    if(storeCategory==='monster'&&!key.startsWith('monster'))continue;
     const card=document.createElement('div'); card.className='card';
     card.innerHTML=`<canvas width="180" height="180" data-key="${key}"></canvas><b>${a.name}</b><small>${a.loop?'Loops':'Plays once'}</small><button class="btn">Install</button>`;
     card.querySelector('button').onclick=()=>{ if(loadAnim(key,storeRig)){closeStore();toast(a.name+' installed')} };
     grid.appendChild(card);
   }
+}
+function openStore(){
+  if(!$('store').hidden)return;
+  if(playing)togglePlay();
+  studio3d??=makeStage(); storeRig=rig; markStoreRig();
+  renderStoreCards();
   $('store').hidden=false; storeFrame=requestAnimationFrame(drawStore);
 }
 const markStoreRig=()=>document.querySelectorAll('#store-rig .seg').forEach(b=>b.classList.toggle('active',b.dataset.r===storeRig));
-document.querySelectorAll('#store-rig .seg').forEach(b=>b.onclick=()=>{storeRig=b.dataset.r;markStoreRig()});
+document.querySelectorAll('#store-rig .seg').forEach(b=>b.onclick=()=>{storeRig=b.dataset.r;markStoreRig();renderStoreCards()});
+document.querySelectorAll('#store-category .seg').forEach(b=>b.onclick=()=>{storeCategory=b.dataset.category;document.querySelectorAll('#store-category .seg').forEach(x=>x.classList.toggle('active',x===b));renderStoreCards()});
 $('btn-store').onclick=openStore; $('store-close').onclick=closeStore;
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',closeStore));
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeStore()});
@@ -1386,8 +1681,9 @@ function attach(){
   const m=parts[selected]; if(!m||tool==='select'||busy)return;
   tc.setMode(tool); tc.attach(tool==='scale'?m.userData.mesh:m);
 }
-tc.addEventListener('dragging-changed',e=>{ if(e.value){if(playing)togglePlay()} else renderTimeline() });
+tc.addEventListener('dragging-changed',e=>{ if(e.value){if(playing)togglePlay()} else {renderTimeline();const shouldKey=blenderAutoKey&&pendingPoseChange;pendingPoseChange=false;if(shouldKey)captureFrame(playhead)} });
 tc.addEventListener('objectChange',()=>{
+  pendingPoseChange=true;
   const m=parts[selected], u=m.userData;
   if(tool==='translate') [...'xyz'].forEach((a,i)=>u.pos[a]=m.position[a]-u.base[i]);
   if(tool==='scale') for(const a of 'xyz') u.scl[a]=u.mesh.scale[a];
