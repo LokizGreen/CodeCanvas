@@ -146,12 +146,40 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 .part-item{padding-top:2px;padding-bottom:2px}
 #ease{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:5px;padding:6px;font:12px var(--font);height:32px}
 .pick{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:5px;height:32px;font:12px var(--font)}.ribbon label{font-size:12px;white-space:nowrap}
-</style>
+.project-menu{position:fixed;z-index:80;right:16px;top:132px;width:290px;max-height:65vh;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:8px;box-shadow:0 12px 35px rgba(0,0,0,.3);padding:10px}.project-menu[hidden]{display:none}.project-menu-actions{display:flex;gap:6px;margin-bottom:8px}.project-menu-title{font-weight:600;margin:2px 0 8px}.project-entry{display:flex;align-items:center;gap:6px;border-top:1px solid var(--border);padding:6px 0}.project-entry button:first-child{flex:1;text-align:left}.project-empty{color:var(--muted);padding:8px 0}
+.tab-link{color:var(--muted);font:500 12px var(--font);padding:6px 14px;cursor:pointer}.tab-link:hover{color:var(--text)}
+#store{position:fixed;inset:36px 0 0 0;z-index:90;background:var(--bg);overflow:auto;padding:18px}#store[hidden]{display:none}
+.store-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.card canvas{width:180px;height:180px}.card small{color:var(--muted)}.card .btn{width:100%}
+#chooser{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+#chooser[hidden]{display:none}#chooser>div{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+#chooser .btn{width:260px;padding:34px 16px;border-radius:14px}#chooser b{display:block;font-size:19px;margin-bottom:6px}#chooser small{color:var(--muted);font-size:12px}
+body.js-mode .rbx,body.js-mode #studio-menu,body:not(.js-mode) .jsonly{display:none}
+body.js-mode{--bg:#090806;--panel:#13100b;--panel2:#20170c;--border:#493114;--text:#f3e4c6;--muted:#a28b68;--accent:#ffb02e;--accent2:#c8791c;background:var(--bg);font-family:var(--mono)}
+body.js-mode .topbar,body.js-mode .tabs,body.js-mode .ribbon,body.js-mode .timeline-bar,body.js-mode .status-bar,body.js-mode .sidebar{background:var(--panel);border-color:var(--border)}
+body.js-mode .btn{font-family:var(--mono);background:var(--panel2);border-color:#573b17;color:#f6d89a}body.js-mode .btn:hover,body.js-mode .btn.on{background:#3a260d;border-color:var(--accent);color:#ffd27a}body.js-mode .btn.primary{background:#9a5b11;border-color:#f5a623;color:#fff1d0}
+body.js-mode .tabs button.on,body.js-mode .panel-title{background:#21170b;color:#ffc45b}
+body.js-mode .main{display:grid;grid-template-columns:240px minmax(280px,1fr) minmax(360px,36vw);min-width:0}
+body.js-mode .sidebar.right{grid-column:1;grid-row:1;width:auto;border:0;border-right:1px solid var(--border)}body.js-mode .viewport{grid-column:2;grid-row:1;min-width:0;background:#0a0805}body.js-mode .sidebar.left{grid-column:3;grid-row:1;width:auto;min-width:0;border:0;border-left:1px solid var(--border)}
+body.js-mode .sidebar.left .panel{display:flex;flex:1;flex-direction:column;min-height:0;overflow:hidden}body.js-mode .code-block{flex:1;min-height:0;max-height:none!important;background:#0b0906;border-color:#493114;color:#f6c56a;font:12px/1.55 var(--mono);white-space:pre;tab-size:2}
+body.js-mode .panel-title,body.js-mode .part-item,body.js-mode .transform-grid label,body.js-mode .xyz input{font-family:var(--mono)}body.js-mode .panel-title{letter-spacing:.02em}
+body.js-mode .part-item.active,body.js-mode .row.sel{background:rgba(255,176,46,.15);color:#ffc45b}body.js-mode .timeline-bar{height:230px}body.js-mode .tl-scroll{flex:1;overflow:auto}body.js-mode .row{border-color:#302110;color:#d1b781}body.js-mode .tick{color:#a78955}body.js-mode .tl-playhead{background:#ffc04a}
+body.js-mode .key{width:9px;height:9px;top:5px;border-radius:50%;transform:translateX(-50%);background:#a96518;border:1px solid #ffd27a}body.js-mode .key:hover{transform:translateX(-50%) scale(1.25);background:#ffd27a}body.js-mode .key.on{background:#fff0c6;box-shadow:0 0 8px #ffb02e}body.js-mode .time,body.js-mode .kf-count{color:#ffb02e}
+@media(max-width:1100px){body.js-mode .main{grid-template-columns:210px minmax(250px,1fr) 330px}}@media(max-width:820px){body.js-mode .main{grid-template-columns:minmax(0,1fr) 320px}body.js-mode .sidebar.right{display:none}}body.js-mode .main{grid-template-rows:minmax(0,1fr);overflow:hidden}
+body.js-mode .main>.sidebar,body.js-mode .main>.viewport{height:100%;min-height:0;max-height:100%}
+body.js-mode .main>.sidebar.right{overflow-y:auto}
+body.js-mode .main>.sidebar.left{overflow:hidden}
+body.js-mode .main>.viewport{overflow:hidden;isolation:isolate}
+body.js-mode .timeline-bar{position:relative;z-index:10;flex:none;height:230px;overflow:hidden;background:#13100b}
+body.js-mode .tl-controls,body.js-mode .tl-scroll{background:#13100b}
+body.js-mode .status-bar{position:relative;z-index:11;background:#13100b}</style>
 </head>
 <body>
 <svg style="display:none"><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 7l5 5-5 5M20 12H9a5 5 0 0 0 0 10"/></symbol><symbol id="i-mirror" viewBox="0 0 24 24"><path d="M12 3v18M8 7l-5 5 5 5z"/><path style="fill:var(--b)" d="M16 7l5 5-5 5z"/></symbol><symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect style="fill:var(--a)" x="9" y="3" width="6" height="4" rx="1"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><path style="fill:var(--b)" d="M3 7h7l2 3h9v9H3z"/></symbol><symbol id="i-drag" viewBox="0 0 24 24"><path style="fill:var(--b)" d="M5 4l13 6-5 2-2 6z"/><path d="M15 15l5 5"/></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/><circle style="fill:var(--b)" cx="12" cy="12" r="3"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><rect style="fill:var(--a)" x="3" y="13" width="8" height="8" rx="2"/><path d="M13 11l7-7M14 4h6v6"/></symbol><symbol id="i-rotate" viewBox="0 0 24 24"><path d="M19 8a8 8 0 1 0 1 6M20 3v6h-6"/><circle style="fill:var(--b)" cx="12" cy="12" r="3"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path style="fill:var(--a)" d="M10 4l7 8-7 8-7-8z"/><path d="M19 3v6M16 6h6"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path style="fill:var(--b)" d="M7 4l13 8-13 8z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect style="fill:var(--b)" x="6" y="5" width="4" height="14" rx="1"/><rect style="fill:var(--b)" x="14" y="5" width="4" height="14" rx="1"/></symbol><symbol id="i-start" viewBox="0 0 24 24"><path d="M5 5v14"/><path style="fill:var(--a)" d="M19 5l-10 7 10 7z"/></symbol><symbol id="i-end" viewBox="0 0 24 24"><path d="M19 5v14"/><path style="fill:var(--a)" d="M5 5l10 7-10 7z"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path style="fill:var(--a)" d="M16 11l5-3v8l-5-3z"/><circle style="fill:var(--b)" cx="8" cy="11" r="2"/></symbol><symbol id="i-pngs" viewBox="0 0 24 24"><path d="M8 4h12v12"/><rect style="fill:var(--a)" x="4" y="8" width="12" height="12" rx="2"/><circle style="fill:var(--b)" cx="8" cy="12" r="2"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v11M7 10l5 5 5-5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="4" y="4" width="11" height="11" rx="2"/><rect style="fill:var(--a)" x="9" y="9" width="11" height="11" rx="2"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path style="fill:var(--a)" d="M12 3l8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></symbol><symbol id="i-world" viewBox="0 0 24 24"><circle style="fill:var(--b)" cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><rect style="fill:var(--a)" x="5" y="8" width="14" height="11" rx="4"/><path d="M12 8V4M9 13h.1M15 13h.1"/></symbol></svg>
 <div id="app">
-<nav class="tabs"><b>CodeCanvas Studio</b><button class="on" data-tab="home">Home</button><button data-tab="avatar">Avatar</button><button data-tab="export">Export</button></nav>
+<nav class="tabs"><b>CodeCanvas Studio</b><button class="on" data-tab="home">Home</button><button data-tab="avatar">Avatar</button><button data-tab="export">Export</button><span class="tab-link" id="btn-store">Store</span><span class="tab-link" id="btn-mode">⇄ Switch mode</span><a class="btn rbx" id="btn-studio" style="margin-left:auto">Connect Studio</a></nav>
+<div id="studio-menu" class="project-menu" style="top:36px" hidden><div class="project-menu-title" id="studio-status"></div><button class="btn" id="studio-send">Send animation to Studio</button><p style="margin-top:8px;color:var(--muted)">1. Run codecanvas_bridge.py and use the page it opens.<br>2. In Studio, turn on the CodeCanvas Sync plugin.<br>3. Select a rig, then press Send.</p></div>
 <div class="ribbon" data-page="home">
   <div class="group"><div id="tools"><button class="btn tool" data-tool="select"><svg class="ic"><use href="#i-drag"/></svg>Drag</button><button class="btn tool" data-tool="translate"><svg class="ic"><use href="#i-move"/></svg>Move</button><button class="btn tool" data-tool="scale"><svg class="ic"><use href="#i-scale"/></svg>Scale</button><button class="btn tool on" data-tool="rotate"><svg class="ic"><use href="#i-rotate"/></svg>Rotate</button></div><small>Tools (keys 1–4)</small></div>
   <div class="group"><div><button class="btn" id="btn-capture"><svg class="ic"><use href="#i-key"/></svg>Add keyframe</button><button class="btn primary" id="btn-play"><svg class="ic"><use href="#i-play"/></svg>Play</button></div><small>Animation</small></div>
@@ -161,14 +189,14 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 </div>
 <div class="ribbon" data-page="avatar" hidden>
   <div class="group"><div class="segmented" id="rig-type"><button class="seg active" data-rig="r6">R6</button><button class="seg" data-rig="r15">R15</button></div><small>Rig</small></div>
-  <div class="group"><div><button class="btn" data-anim="walk">Walk cycle</button><button class="btn" data-anim="wave">Wave loop</button><button class="btn" data-anim="punch">Punch</button></div><small>Ready-made animations</small></div>
+  
   <div class="group"><div><button class="btn" data-preset="wave">Wave</button><button class="btn" data-preset="dance">Dance</button><button class="btn" data-preset="sit">Sit</button><button class="btn" data-preset="jump">Jump</button><button class="btn" data-preset="idle">Idle</button><button class="btn" data-preset="reset">Reset</button></div><small>Poses</small></div>
 </div>
 <div class="ribbon" data-page="export" hidden>
   <div class="group"><div><button class="btn" id="btn-export-webm"><svg class="ic"><use href="#i-video"/></svg>Video</button><button class="btn" id="btn-export-png"><svg class="ic"><use href="#i-pngs"/></svg>PNGs</button></div><small>Render</small></div>
-  <div class="group"><div><button class="btn" id="btn-export-lua"><svg class="ic"><use href="#i-save"/></svg>Save script</button><button class="btn" id="btn-copy"><svg class="ic"><use href="#i-copy"/></svg>Copy script</button></div><small>Roblox</small></div>
-  <div class="group"><div><select id="key" class="pick"><option value="">Starts on spawn</option><option value="E">Press E</option><option value="Q">Press Q</option><option value="F">Press F</option></select></div><small>Script trigger</small></div>
-  <div class="group"><div><button class="btn" id="btn-psave"><svg class="ic"><use href="#i-save"/></svg>Save project</button><button class="btn" id="btn-popen"><svg class="ic"><use href="#i-open"/></svg>Open project</button><input type="file" id="file" accept=".json" hidden></div><small>Project</small></div>
+  <div class="group"><div><button class="btn" id="btn-export-lua"><svg class="ic"><use href="#i-save"/></svg>Save script</button><button class="btn" id="btn-copy"><svg class="ic"><use href="#i-copy"/></svg>Copy script</button><button class="btn jsonly" id="btn-demo"><svg class="ic"><use href="#i-play"/></svg>Save demo page</button></div><small>Code</small></div>
+  <div class="group rbx"><div><select id="key" class="pick"><option value="">Starts on spawn</option><option value="E">Press E</option><option value="Q">Press Q</option><option value="F">Press F</option></select></div><small>Script trigger</small></div>
+  <div class="group"><div><button class="btn" id="btn-psave"><svg class="ic"><use href="#i-save"/></svg>Save project</button><button class="btn" id="btn-popen"><svg class="ic"><use href="#i-open"/></svg>Open project</button><button class="btn" id="btn-projects">Open projects ▾</button><input type="file" id="file" accept=".json" hidden></div><small>Project</small></div>
 </div>
 <div class="main">
   <aside class="sidebar left"><div class="panel"><div class="panel-title">Script</div><pre id="lua-out" class="code-block" style="max-height:none"></pre></div></aside>
@@ -195,6 +223,11 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 </div>
 <footer class="status-bar">Rig <b id="info-rig">R6</b> · Selected <b id="info-part">None</b> · Length <b id="info-dur">0s</b> · Saves automatically in this browser</footer>
 <div id="kf-thumbs" hidden></div>
+<div id="chooser"><h1>CodeCanvas</h1><p>What are you animating?</p><div>
+<button class="btn" data-mode="js"><b>JS Animation</b><small>three.js code for a website or game</small></button>
+<button class="btn" data-mode="roblox"><b>Roblox Animation</b><small>Lua script and Studio sync</small></button></div></div>
+<div id="store" hidden><button class="btn" id="store-close" style="float:right">Close</button><h2>Animation Store</h2><p>Free and built in. Install puts one on your timeline.</p><div class="segmented" id="store-rig" style="width:160px"><button class="seg" data-r="r6">R6</button><button class="seg" data-r="r15">R15</button></div><div class="store-grid" id="store-grid"></div></div>
+<div id="project-menu" class="project-menu" hidden><div class="project-menu-title">Saved projects</div><div class="project-menu-actions"><button class="btn small" id="project-save-current">Save current</button><button class="btn small" id="project-new">New project</button></div><div id="project-list"></div></div>
 </div>
 
 <script type="importmap">
@@ -264,7 +297,7 @@ scene.add(new THREE.HemisphereLight(0xffffff,0x555555,1.1));
 const fill=new THREE.DirectionalLight(0xffffff,.8); fill.position.set(-2,3,8); scene.add(fill);
 const HANDLE={0xff0000:0xc084fc,0x00ff00:0xffb020,0x0000ff:0xf4f4f5};
 gizmo.traverse(o=>{const c=o.material?.color; if(c&&HANDLE[c.getHex()]!==undefined)c.setHex(HANDLE[c.getHex()])}); tc.setSpace('local'); tc.setSize(.8);
-let tool='rotate', ready=false, frozen=0;
+let tool='rotate', ready=false, frozen=0, mode='roblox';
 
 scene.add(new THREE.AmbientLight(0x525252, 0.55));
 const sun = new THREE.DirectionalLight(0xffffff, 1.25);
@@ -286,6 +319,11 @@ const tile=paint(g=>{g.fillStyle='#3a3743'; g.fillRect(0,0,64,64); g.strokeStyle
 tile.wrapS=tile.wrapT=THREE.RepeatWrapping; tile.repeat.set(40,40); tile.anisotropy=8;
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80), new THREE.MeshStandardMaterial({map:tile,roughness:.95}));
 ground.rotation.x=-Math.PI/2; ground.position.y=-2.5; ground.receiveShadow=true; scene.add(ground);
+const robloxGroundMaterial=ground.material, robloxStageBackground=scene.background, robloxStageFog=scene.fog;
+const jsGrid=paint(g=>{g.fillStyle='#100d08';g.fillRect(0,0,64,64);g.strokeStyle='#a66a1c';g.lineWidth=2;g.strokeRect(1,1,62,62);g.strokeStyle='rgba(255,176,46,.22)';g.lineWidth=1;g.beginPath();g.moveTo(32,0);g.lineTo(32,64);g.moveTo(0,32);g.lineTo(64,32);g.stroke()});
+jsGrid.wrapS=jsGrid.wrapT=THREE.RepeatWrapping;jsGrid.repeat.set(40,40);jsGrid.anisotropy=8;
+const jsGroundMaterial=new THREE.MeshBasicMaterial({map:jsGrid,toneMapped:false});
+function applyStageTheme(){const js=mode==='js';ground.material=js?jsGroundMaterial:robloxGroundMaterial;scene.background=js?new THREE.Color(0x0c0905):robloxStageBackground;scene.fog=js?null:robloxStageFog}
 
 
 // ── Character (hierarchical for R15) ──────────────
@@ -337,7 +375,7 @@ function build(rigType){
     const y = rigType==='r15'&&id==='Head' ? 1.9 : p.pos[1];
     const c=[-p.pos[0], y, p.pos[2]];   // character faces +Z, so its right is -X
     world[id]=c.map((v,i)=>v+j[i]);
-    const mesh=new THREE.Mesh(new RoundedBoxGeometry(...p.size.map(v=>v*.98), 4, Math.min(...p.size)*(id==='Head'?.2:.1)), new THREE.MeshStandardMaterial({color:/Torso/.test(id)?0x2fa84f:/Arm|Hand/.test(id)?0xffd426:/Leg|Foot/.test(id)?0x2563c9:0xffd426,roughness:.45,metalness:.08}));
+    const mesh=new THREE.Mesh(new RoundedBoxGeometry(...p.size.map(v=>v*.98), 4, Math.min(...p.size)*(id==='Head'?.2:.1)), new THREE.MeshStandardMaterial({color:/Torso/.test(id)?0x2563c9:/Arm|Hand/.test(id)?0xffd426:/Leg|Foot/.test(id)?0x2fa84f:0xffd426,roughness:.45,metalness:.08}));
     mesh.position.set(-j[0],-j[1],-j[2]); mesh.castShadow=mesh.receiveShadow=true;
     addFace(mesh,id);
     const joint=new THREE.Group(); joint.add(mesh);
@@ -351,16 +389,38 @@ function build(rigType){
   });
 
   document.getElementById('info-rig').textContent=rigType.toUpperCase();
-  buildPartList(); updateLua();
+  buildPartList(); applyLook(); updateLua();
 }
 
+// JS mode shows a blocky see-through figure; Roblox mode keeps the colored one
+function applyLook(){
+  const js=mode==='js';
+  for(const id in parts){
+    const m=parts[id].userData.mesh, d=m.userData;
+    if(!d.edges){
+      d.color=m.material.color.getHex(); d.round=m.geometry;
+      d.box=new THREE.BoxGeometry(...RIGS[rig].parts.find(p=>p.id===id).size);
+      d.edges=new THREE.LineSegments(new THREE.EdgesGeometry(d.box), new THREE.LineBasicMaterial({color:0xd0d0d0}));
+      d.edges.raycast=()=>{}; m.add(d.edges);
+    }
+    m.geometry=js?d.box:d.round;
+    m.children.forEach(c=>c.visible=(c===d.edges)===js);
+    Object.assign(m.material,{transparent:js, opacity:js?.5:1, depthWrite:!js, needsUpdate:true});
+    m.material.color.setHex(js?0x9a9a9a:d.color);
+  }
+}
 function addFace(mesh, id){
   if(id!=='Head') return;
-  const eg=new THREE.SphereGeometry(0.08,8,8), em=new THREE.MeshBasicMaterial({color:0x222222});
-  const eL=new THREE.Mesh(eg,em); eL.position.set(-0.2,0.1,0.5);
-  const eR=eL.clone(); eR.position.x=0.2;
-  const mouth=new THREE.Mesh(new THREE.BoxGeometry(0.25,0.06,0.05), new THREE.MeshBasicMaterial({color:0x6d6d6d}));
-  mouth.position.set(0,-0.2,0.5); mesh.add(eL,eR,mouth);
+  const em=new THREE.MeshBasicMaterial({color:0x111111});
+  const eyeGeometry=new THREE.SphereGeometry(0.055,12,10);
+  const eL=new THREE.Mesh(eyeGeometry,em); eL.scale.set(0.72,1.35,0.65); eL.position.set(-0.16,0.1,0.49);
+  const eR=eL.clone(); eR.position.x=0.16;
+  const smileCurve=new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.22,-0.16,0.49),new THREE.Vector3(-0.15,-0.25,0.5),new THREE.Vector3(0,-0.29,0.51),
+    new THREE.Vector3(0.15,-0.25,0.5),new THREE.Vector3(0.22,-0.16,0.49)
+  ]);
+  const mouth=new THREE.Mesh(new THREE.TubeGeometry(smileCurve,20,0.022,8,false),em);
+  mesh.add(eL,eR,mouth);
 }
 
 function applyT(id){
@@ -434,7 +494,7 @@ function resetParts(){
 const PRESETS={
   wave(){
     resetParts();
-    if(parts.RightArm){ parts.RightArm.userData.rot.z=-150; applyT('RightArm'); }
+    if(parts.RightArm){ parts.RightArm.userData.rot.z=-150; parts.RightArm.userData.pos.x=-.47; applyT('RightArm'); }
     // R15: rotate shoulder — lower arm + hand follow automatically
     if(parts.RightUpperArm){ parts.RightUpperArm.userData.rot.z=-130; applyT('RightUpperArm'); }
     if(parts.RightLowerArm){ parts.RightLowerArm.userData.rot.z=-35; applyT('RightLowerArm'); }
@@ -485,7 +545,12 @@ let keyframes = []; // {time, pose, thumb}
 let playhead = 0;   // seconds
 let playing = false;
 let selectedKf = -1;
-const duration = () => keyframes.length ? Math.max(...keyframes.map(k=>k.time)) + 0.5 : 0;
+const duration = () => {
+  if(!keyframes.length) return 0;
+  const a=keyframes[0], b=keyframes[keyframes.length-1];
+  const loops = keyframes.length>1 && JSON.stringify(a.pose)===JSON.stringify(b.pose);
+  return b.time + (loops ? 0 : 0.5);
+};
 
 function captureFrame(atTime){
   const t = atTime ?? playhead;
@@ -637,11 +702,37 @@ async function exportWebM(){
 function updateLua(){
   const out=document.getElementById('lua-out');
   if(ready) try{localStorage.setItem('codecanvas',JSON.stringify({rig,keyframes:keyframes.map(({time,pose,ease})=>({time,pose,ease}))}))}catch{}
-  if(keyframes.length<2){out.textContent='-- Capture at least 2 poses to generate a script';return}
+  if(keyframes.length<2){out.textContent=(mode==='js'?'//':'--')+' Capture at least 2 poses to generate a script';return}
+  if(mode==='js'){out.textContent=jsModule();return}
   const n=v=>+v.toFixed(4), rad=v=>n(v*Math.PI/180), root=rig==='r6'?'Torso':'LowerTorso';
   const rows=keyframes.map(k=>`  {t=${k.time}, e="${k.ease||'smooth'}", p={`+Object.entries(k.pose.parts).map(([id,{pos,rot}])=>
     `${id}={${n(-pos.x)},${n(pos.y+(id===root?k.pose.charY:0))},${n(-pos.z)},${rad(-rot.x)},${rad(rot.y)},${rad(-rot.z)}}`).join(', ')+`}},`);
   out.textContent=`-- LocalScript for StarterPlayer > StarterCharacterScripts (${rig.toUpperCase()} avatar)
+local character = script.Parent
+local colors = character:FindFirstChildOfClass("BodyColors") or Instance.new("BodyColors")
+colors.HeadColor3 = Color3.fromRGB(255, 212, 38)
+colors.TorsoColor3 = Color3.fromRGB(37, 99, 201)
+colors.LeftArmColor3 = Color3.fromRGB(255, 212, 38)
+colors.RightArmColor3 = Color3.fromRGB(255, 212, 38)
+colors.LeftLegColor3 = Color3.fromRGB(47, 168, 79)
+colors.RightLegColor3 = Color3.fromRGB(47, 168, 79)
+colors.Parent = character
+local head = character:FindFirstChild("Head")
+if head then
+  local oldFace = head:FindFirstChild("CodeCanvasSmiley")
+  if oldFace then oldFace:Destroy() end
+  local face = Instance.new("SurfaceGui")
+  face.Name = "CodeCanvasSmiley"; face.Face = Enum.NormalId.Front
+  face.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
+  face.CanvasSize = Vector2.new(200, 100); face.LightInfluence = 0; face.AlwaysOnTop = true; face.Parent = head
+  local function rounded(x,y,w,h,angle)
+    local f = Instance.new("Frame"); f.BackgroundColor3 = Color3.fromRGB(17,17,17); f.BorderSizePixel = 0
+    f.AnchorPoint = Vector2.new(0.5,0.5); f.Position = UDim2.fromOffset(x,y); f.Size = UDim2.fromOffset(w,h); f.Rotation = angle or 0; f.Parent = face
+    local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(1,0); c.Parent = f
+  end
+  rounded(78,36,12,18); rounded(122,36,12,18)
+  rounded(72,59,20,7,52); rounded(88,72,19,7,28); rounded(101,77,17,7,0); rounded(114,72,19,7,-28); rounded(130,59,20,7,-52)
+end
 local frames = {
 ${rows.join('\n')}
 }
@@ -690,6 +781,79 @@ game:GetService("RunService").PreSimulation:Connect(function()
 end)`;
 }
 
+// ── three.js export ───────────────────────────────
+// Not run here: its source is copied into the exported code, with PARTS, FRAMES, LENGTH and LOOP above it
+function createCharacter(){
+  const root=new THREE.Group(), joints={}, meshes={};
+  const EASE={smooth:t=>t*t*(3-2*t), linear:t=>t, easeIn:t=>t*t, easeOut:t=>1-(1-t)**2, hold:t=>t<1?0:1};
+  for(const [name,parent,base,offset,size] of PARTS){
+    const joint=new THREE.Group(), mesh=new THREE.Mesh(new THREE.BoxGeometry(...size), new THREE.MeshStandardMaterial({color:0x9a9a9a,transparent:true,opacity:.5,depthWrite:false}));
+    mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), new THREE.LineBasicMaterial({color:0xd0d0d0})));
+    joint.position.set(...base); mesh.position.set(...offset); mesh.castShadow=true; joint.add(mesh);
+    (parent?joints[parent]:root).add(joint); joints[name]=joint; meshes[name]=mesh;
+  }
+  function update(seconds){
+    const now=LOOP?seconds%LENGTH:Math.min(seconds,LENGTH);
+    let i=0; while(i<FRAMES.length-2&&now>=FRAMES[i+1].t)i++;
+    const a=FRAMES[i], b=FRAMES[i+1];
+    const s=EASE[a.e](Math.min(1,Math.max(0,(now-a.t)/(b.t-a.t))));
+    const mix=(x,y)=>x+(y-x)*s, rad=THREE.MathUtils.degToRad;
+    root.position.y=mix(a.y,b.y);
+    for(const [name,,base] of PARTS){
+      const v=a.p[name].map((x,n)=>mix(x,b.p[name][n]));
+      joints[name].position.set(base[0]+v[0],base[1]+v[1],base[2]+v[2]);
+      joints[name].rotation.set(rad(v[3]),rad(v[4]),rad(v[5]));
+      meshes[name].scale.set(v[6],v[7],v[8]);
+    }
+  }
+  update(0);
+  return {object:root, joints, update, length:LENGTH};
+}
+function jsData(){
+  const n=v=>+v.toFixed(3), order=[];
+  const visit=p=>Object.keys(partParents).filter(k=>partParents[k]===p).forEach(k=>{order.push(k);visit(k)});
+  visit(null);
+  const P=order.map(id=>{const u=parts[id].userData; return [id,partParents[id],u.base.map(n),u.mesh.position.toArray().map(n),RIGS[rig].parts.find(p=>p.id===id).size]});
+  const K=keyframes.map(k=>({t:k.time,e:k.ease||'smooth',y:n(k.pose.charY),p:Object.fromEntries(Object.entries(k.pose.parts).map(([id,{pos,rot,scl}])=>[id,[pos.x,pos.y,pos.z,rot.x,rot.y,rot.z,scl.x,scl.y,scl.z].map(n)]))}));
+  return 'const PARTS = '+JSON.stringify(P)+';\nconst FRAMES = [\n  '+K.map(f=>JSON.stringify(f)).join(',\n  ')+'\n];\nconst LENGTH = '+n(duration())+', LOOP = '+(document.getElementById('loop')?.checked??true)+';\n\n';
+}
+function jsModule(){
+  return "// three.js animation made in CodeCanvas\n// Use: const hero = createCharacter(); scene.add(hero.object);\n// Then every frame: hero.update(clock.getElapsedTime());\nimport * as THREE from 'three';\n\n"+jsData()+'export '+createCharacter.toString();
+}
+function demoPage(){
+  return '<!DOCTYPE html>\n<meta charset="UTF-8"><title>Animation demo</title>\n<style>body{margin:0;overflow:hidden;background:#1d1b24}<\/style>\n'
+  +'<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}<\/script>\n'
+  +'<scr'+'ipt type="module">\nimport * as THREE from \'three\';\n'+jsData()+createCharacter.toString()+`
+const scene = new THREE.Scene(), renderer = new THREE.WebGLRenderer({antialias:true});
+const camera = new THREE.PerspectiveCamera(45, 1, .1, 100);
+camera.position.set(6, 3, 10); camera.lookAt(0, 0, 0);
+const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(3, 8, 6);
+const floor = new THREE.GridHelper(20, 20); floor.position.y = -2.5;
+const hero = createCharacter(), clock = new THREE.Clock();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.5), sun, floor, hero.object);
+document.body.appendChild(renderer.domElement);
+function resize(){ renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+renderer.setAnimationLoop(() => { hero.update(clock.getElapsedTime()); renderer.render(scene, camera); });
+<\/script>`;
+}
+function styleMode(){
+  document.querySelector('.sidebar.left .panel-title').textContent=mode==='js'?'animation.js':'Script';
+  document.querySelector('.sidebar.right .panel:first-child .panel-title').textContent=mode==='js'?'Scene graph':'Explorer';
+  applyStageTheme(); resize();
+}
+function setMode(m){
+  mode=m; document.body.classList.toggle('js-mode',m==='js');
+  document.querySelectorAll('#rig-type .seg, #store-rig .seg').forEach(b=>{const r=b.dataset.rig||b.dataset.r; b.textContent=m==='js'?(r==='r6'?'6 parts':'15 parts'):r.toUpperCase()});
+  document.getElementById('chooser').hidden=true; applyLook(); styleMode(); updateLua();
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+document.getElementById('btn-mode').onclick=()=>{ if(playing)togglePlay(); document.getElementById('chooser').hidden=false };
+document.getElementById('btn-demo').onclick=()=>{
+  if(keyframes.length<2){toast('Add at least 2 keyframes');return}
+  save(new Blob([demoPage()],{type:'text/html'}),'animation-demo.html');
+};
+
 // ── UI wiring ─────────────────────────────────────
 function buildPartList(){
   const list=document.getElementById('part-list'); list.innerHTML='';
@@ -704,7 +868,7 @@ function buildPartList(){
 }
 
 document.querySelectorAll('#rig-type .seg').forEach(btn=>{
-  btn.onclick=()=>{if(btn.dataset.rig===rig)return; if(keyframes.length&&!confirm('Switching rigs clears your keyframes. Continue?'))return; keyframes=[];selectedKf=-1;playhead=0;charGroup.position.y=0;document.querySelectorAll('#rig-type .seg').forEach(b=>b.classList.remove('active'));btn.classList.add('active');build(btn.dataset.rig);renderTimeline();updateKfUI()};
+  btn.onclick=()=>{if(btn.dataset.rig===rig)return; if(keyframes.length&&!confirm('Switching rigs clears your keyframes. Continue?'))return; forgetProject();keyframes=[];selectedKf=-1;playhead=0;charGroup.position.y=0;document.querySelectorAll('#rig-type .seg').forEach(b=>b.classList.remove('active'));btn.classList.add('active');build(btn.dataset.rig);renderTimeline();updateKfUI()};
 });
 ['pos-x','pos-y','pos-z','rot-x','rot-y','rot-z','scl-x','scl-y','scl-z'].forEach(id=>{
   document.getElementById(id).oninput=()=>{
@@ -743,7 +907,7 @@ document.getElementById('btn-export-webm').onclick=exportWebM;
 document.getElementById('btn-copy').onclick=()=>{navigator.clipboard.writeText(document.getElementById('lua-out').textContent);toast('Copied')};
 document.getElementById('btn-export-lua').onclick=()=>{
   const blob=new Blob([document.getElementById('lua-out').textContent],{type:'text/plain'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='codecanvas.lua';a.click();
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=mode==='js'?'animation.js':'codecanvas.lua';a.click();
 };
 
 // Keyboard shortcuts
@@ -860,6 +1024,59 @@ window.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase(), run=k==='z'?()=>step(e.shiftKey?1:-1):k==='y'?()=>step(1):k==='c'&&!String(getSelection())?copyPose:k==='v'?pastePose:null;
   if(run){e.preventDefault();run()}
 });
+// Browser-local project library
+const PROJECTS_KEY='codecanvas_projects_v1', ACTIVE_PROJECT_KEY='codecanvas_active_project_v1';
+let activeProjectId=localStorage.getItem(ACTIVE_PROJECT_KEY)||null;
+const forgetProject=()=>{activeProjectId=null;localStorage.removeItem(ACTIVE_PROJECT_KEY)};
+const useProject=id=>{activeProjectId=id;localStorage.setItem(ACTIVE_PROJECT_KEY,id)};
+const syncRig=()=>document.querySelectorAll('#rig-type .seg').forEach(b=>b.classList.toggle('active',b.dataset.rig===rig));
+function readProjects(){try{return JSON.parse(localStorage.getItem(PROJECTS_KEY)||'[]')}catch{return []}}
+function writeProjects(list){localStorage.setItem(PROJECTS_KEY,JSON.stringify(list));renderProjectList()}
+function saveCurrentProject(){
+  const list=readProjects(); let item=list.find(p=>p.id===activeProjectId);
+  if(!item){
+    const fallback=`Project ${list.length+1}`, name=prompt('Name this project',fallback);
+    if(name===null)return false;
+    item={id:`project-${Date.now()}`,name:name.trim()||fallback}; list.push(item); useProject(item.id);
+  }
+  Object.assign(item,{rig,keyframes:keyframes.map(({time,pose,ease})=>({time,pose,ease})),updated:Date.now()});
+  writeProjects(list); toast('Project saved'); return true;
+}
+function renderProjectList(){
+  const box=$('project-list'); box.innerHTML='';
+  const list=readProjects().sort((a,b)=>(b.updated||0)-(a.updated||0));
+  if(!list.length){box.innerHTML='<div class="project-empty">No saved projects yet.</div>';return}
+  for(const item of list){
+    const row=document.createElement('div'); row.className='project-entry';
+    const open=document.createElement('button'); open.className='btn small'; open.textContent=item.name+(item.id===activeProjectId?' · open':''); open.onclick=()=>openSavedProject(item.id);
+    const del=document.createElement('button'); del.className='btn tiny'; del.textContent='Delete';
+    del.onclick=()=>{ if(!confirm(`Delete “${item.name}”?`))return; if(activeProjectId===item.id)forgetProject(); writeProjects(readProjects().filter(p=>p.id!==item.id)) };
+    row.append(open,del); box.appendChild(row);
+  }
+}
+function openSavedProject(id){
+  if(keyframes.length){
+    if(confirm('Save the current project before opening another?')){ if(!saveCurrentProject())return }
+    else if(!confirm('Discard the current work and open the saved project?'))return;
+  }
+  const item=readProjects().find(p=>p.id===id); if(!item)return;   // read after saving
+  if(playing)togglePlay();
+  keyframes=item.keyframes||[]; selectedKf=-1; playhead=0;
+  if(item.rig!==rig){build(item.rig);syncRig()}
+  if(keyframes[0])setPose(keyframes[0].pose); else charGroup.position.y=0;
+  useProject(item.id); select(rig==='r6'?'Torso':'UpperTorso'); updateKfUI(); $('project-menu').hidden=true; toast('Project opened');
+}
+function startNewProject(){
+  if(keyframes.length&&!saveCurrentProject())return;
+  if(playing)togglePlay();
+  keyframes=[]; selectedKf=-1; playhead=0; charGroup.position.y=0; forgetProject();
+  build(rig); syncRig(); select(rig==='r6'?'Torso':'UpperTorso'); updateKfUI(); $('project-menu').hidden=true; toast('New project started');
+}
+$('btn-projects').onclick=()=>{renderProjectList();$('project-menu').hidden=!$('project-menu').hidden};
+$('project-save-current').onclick=saveCurrentProject;
+$('project-new').onclick=startNewProject;
+document.addEventListener('click',e=>{if(!e.composedPath().some(el=>el.id==='project-menu'||el.id==='btn-projects'))$('project-menu').hidden=true});
+
 $('btn-psave').onclick=()=>save(new Blob([JSON.stringify({rig,keyframes:keyframes.map(({time,pose,ease})=>({time,pose,ease}))})],{type:'application/json'}),'animation.json');
 $('btn-popen').onclick=()=>$('file').click();
 $('file').onchange=async e=>{
@@ -870,7 +1087,7 @@ $('file').onchange=async e=>{
     if(keyframes.length&&!confirm('Replace your current animation?'))return;
     if(playing)togglePlay();
     if(d.rig!==rig){keyframes=[];build(d.rig);document.querySelectorAll('#rig-type .seg').forEach(b=>b.classList.toggle('active',b.dataset.rig===rig))}
-    keyframes=d.keyframes; selectedKf=-1; playhead=0; if(keyframes[0])setPose(keyframes[0].pose);
+    forgetProject(); keyframes=d.keyframes; selectedKf=-1; playhead=0; if(keyframes[0])setPose(keyframes[0].pose);
     renderTimeline(); updateKfUI(); commit(); toast('Project opened');
   }catch{toast('That isn’t a CodeCanvas project file')}
 };
@@ -890,28 +1107,271 @@ function onion(){
 document.getElementById('onion').onchange=onion;
 document.getElementById('key').onchange=()=>updateLua();
 
-// Ready-made animations: [time, {part:[rx,ry,rz]}, height]
-function loadAnim(name){
-  if(keyframes.length&&!confirm('Replace your current animation?'))return;
-  if(playing)togglePlay();
-  const r6=rig==='r6';
-  const N=r6?{la:'LeftArm',ra:'RightArm',ll:'LeftLeg',rl:'RightLeg',t:'Torso'}:{la:'LeftUpperArm',ra:'RightUpperArm',ll:'LeftUpperLeg',rl:'RightUpperLeg',t:'UpperTorso'};
-  const step=(a)=>({ll:[-a,0,0],rl:[a,0,0],la:[a*.9,0,0],ra:[-a*.9,0,0]});
-  const hi={ra:[0,0,-150]}, lo={ra:[0,0,-120]}, guard={ra:[-30,0,0],la:[-45,0,0]};
-  const frames={
-    walk:[[0,step(35)],[.25,step(0),.12],[.5,step(-35)],[.75,step(0),.12],[1,step(35)]],
-    wave:[[0,hi],[.25,lo],[.5,hi],[.75,lo],[1,hi]],
-    punch:[[0,guard],[.25,{ra:[35,0,0],la:[-45,0,0],t:[0,-15,0]}],[.4,{ra:[-95,0,0],la:[-30,0,0],t:[0,20,0]}],[.55,{ra:[-95,0,0],la:[-30,0,0],t:[0,20,0]}],[.9,guard]]
-  }[name];
-  keyframes=frames.map(([time,spec,y=0])=>{
+// Forward lean is +X on the body; forward swing is -X on limbs; knees bend +X, elbows -X
+function ninjaFrames(r6){
+  const f=[], {sin,cos,max,PI}=Math;
+  for(let i=0;i<12;i++){
+    const p=i/12*2*PI, c=cos(p), w=cos(2*p), v=sin(2*p);
+    const leg=(q,lean)=>[-lean-50*cos(q),0,0], knee=q=>[20+90*max(0,-sin(q)),0,0], foot=q=>[30*max(0,sin(q))-10*max(0,-sin(q)),0,0];
+    const spec=r6
+      ?{t:[30+3*w,9*c,0],head:[-28-4*w,-9*c,0],la:[55+7*v,0,9+3*w],ra:[55-7*v,0,-9-3*w],ll:leg(p,30),rl:leg(p+PI,30)}
+      :{lower:[12,-7*c,3*sin(p)],t:[28+4*w,16*c,-3*sin(p)],head:[-34-4*w,-9*c,0],
+        la:[48+6*v,0,15+4*w],lla:[-14+8*sin(2*p+1),0,0],lh:[14*sin(2*p+2),0,8],
+        ra:[48-6*v,0,-15-4*w],rla:[-14-8*sin(2*p+1),0,0],rh:[-14*sin(2*p+2),0,-8],
+        ll:leg(p,20),lll:knee(p),lf:foot(p),rl:leg(p+PI,20),rll:knee(p+PI),rf:foot(p+PI)};
+    f.push([+(i*.06).toFixed(2),spec,-.15+.3*sin(p)**2]);
+  }
+  f.push([.72,f[0][1],f[0][2]]);   // same as the first pose, so the loop is seamless
+  return f;
+}
+function knockFrames(r6){
+  // time, height, lean, chest, head, L arm x/z, elbow, hand, R arm x/z, elbow, hand, L leg/knee/foot, R leg/knee/foot, twist
+  return [
+    [0,   0,    4,  6, -4,  -25,10,-60,-10, -35,-10,-70,-10, -18,22,-4,  12,14,2,   -8],
+    [.08, 0,   -6,-18,-35,   10,30,-35,10,   15,-30,-30,10,  -10,15,0,   10,8,5,    20],
+    [.18,-.05,-14,-28,-30,  -60,55,-25,25,  -45,-60,-35,25,  -35,40,-15, 22,10,10,  28],
+    [.3, -.15, -8,-12, 10, -100,40,-30,15,  -20,-75,-50,-20,  -5,30,0,   35,25,25,   5],
+    [.42,-.2, -22,-10, 18, -150,35,-20,30,  -80,-50,-40,20,  -40,55,-10, 15,45,20, -15],
+    [.54, .15,-45,-12, 22, -130,50,-45,35, -145,-40,-25,30,  -55,50,15, -20,35,20,  -8],
+    [.66,-.55,-70, -8, 28,  -95,60,-55,25, -110,-55,-50,25,  -80,60,25, -55,45,25,   0],
+    [.78,-2.15,-92, 4,-12,  -20,75,-15,-10, -30,-70,-20,-10, -55,30,20, -40,25,20,   0],
+    [.9, -1.8,-82, 14, 30,  -55,55,-45,20,  -45,-60,-40,20,  -75,40,30, -50,55,10,   6],
+    [1.04,-2.15,-90,-2,-8,   -8,70,-20,-5,  -12,-65,-25,-5,  -25,20,25, -45,60,0,    0],
+    [1.22,-2.15,-90, 2,10,   -4,68,-30,-10,  -6,-58,-15,0,    -2,4,30,  -35,55,-5,  -4],
+    [1.45,-2.15,-90, 0, 4,   -2,65,-18,5,    -3,-50,-40,-10,   0,0,35,  -18,30,15,  -6],
+    [1.75,-2.15,-90, 0, 0,    0,62,-10,10,   -2,-45,-45,-15,   0,2,40,   -8,12,30,  -6],
+  ].map(([time,y,lean,chest,head,ax,az,ae,ah,bx,bz,be,bh,l,lk,lf,r,rk,rf,tw])=>{
+    const hy=time>1.3?30:-tw*.5;
+    const spec=r6
+      ?{t:[lean+chest*.4,tw*.6,0],head:[head,hy,0],la:[ax+ae*.4,0,az],ra:[bx+be*.4,0,bz],ll:[l,0,4],rl:[r,0,-4]}
+      :{lower:[lean,tw*.3,0],t:[chest,tw,0],head:[head,hy,0],la:[ax,0,az],lla:[ae,0,0],lh:[ah,0,10],ra:[bx,0,bz],rla:[be,0,0],rh:[bh,0,-10],
+        ll:[l,0,5],lll:[lk,0,0],lf:[lf,0,6],rl:[r,0,-5],rll:[rk,0,0],rf:[rf,0,-6]};
+    return [time,spec,r6&&y<-1.2?y-.35:y];
+  });
+}
+
+// Animation library: frames are [time, {part:[rx,ry,rz]}, height]
+function library(r6){
+  const step=a=>({ll:[-a,0,0],rl:[a,0,0],la:[a*.9,0,0],ra:[-a*.9,0,0]});
+  const hi={ra:[0,0,-150]},lo={ra:[0,0,-120]},guard={ra:[-30,0,0],la:[-45,0,0]};
+  const hit={ra:[-95,0,0],la:[-30,0,0],t:[0,20,0]};
+  const d1={la:[0,0,120],ra:[0,0,-30],t:[0,15,0],ll:[0,0,10]},d2={la:[0,0,30],ra:[0,0,-120],t:[0,-15,0],rl:[0,0,-10]};
+  const cheer={la:[0,0,160],ra:[0,0,-160]},cheer2={la:[0,0,130],ra:[0,0,-130]};
+  const calm={la:[0,0,5],ra:[0,0,-5]},breathe={la:[0,0,10],ra:[0,0,-10],head:[4,0,0]};
+  const air={la:[0,0,150],ra:[0,0,-150],ll:[-15,0,0],rl:[15,0,0]};
+  const legs=x=>({ll:[x,0,0],rl:[x,0,0]}),arms=(x,z)=>({la:[x,0,z],ra:[x,0,-z]});
+  if(r6)return {
+    walk:{name:'Walk cycle',ease:'linear',loop:true,f:[[0,step(35)],[.25,step(0),.12],[.5,step(-35)],[.75,step(0),.12],[1,step(35)]]},
+    ninjaRun:{name:'Ninja Run',ease:'linear',loop:true,f:ninjaFrames(true)},
+    wave:{name:'Wave',ease:'linear',loop:true,f:[[0,hi],[.25,lo],[.5,hi],[.75,lo],[1,hi]]},
+    dance:{name:'Dance',ease:'smooth',loop:true,f:[[0,d1],[.4,d2,.25],[.8,d1]]},
+    cheer:{name:'Cheer',ease:'smooth',loop:true,f:[[0,cheer],[.3,cheer2,.5],[.6,cheer]]},
+    idle:{name:'Idle',ease:'smooth',loop:true,f:[[0,calm],[1,breathe,.05],[2,calm]]},
+    punch:{name:'Punch',ease:'easeOut',loop:false,f:[[0,guard],[.25,{ra:[35,0,0],la:[-45,0,0],t:[0,-15,0]}],[.4,hit],[.55,hit],[.9,guard]]},
+    jump:{name:'Jump',ease:'smooth',loop:false,f:[[0,{}],[.25,arms(30,8),-.2],[.6,air,1.6],[1,{}]]},
+    knockdown:{name:'Knockdown',ease:'linear',loop:false,f:knockFrames(true)},
+  };
+  const full=p=>({lower:[0,0,0],t:[0,0,0],head:[0,0,0],la:[0,0,0],lla:[0,0,0],lh:[0,0,0],ra:[0,0,0],rla:[0,0,0],rh:[0,0,0],ll:[0,0,0],lll:[0,0,0],lf:[0,0,0],rl:[0,0,0],rll:[0,0,0],rf:[0,0,0],...p});
+  const cycle=(duration,count,fn)=>Array.from({length:count+1},(_,i)=>{const u=i/count,[spec,y=0]=fn(u);return [+(u*duration).toFixed(3),full(spec),y]});
+  const addFrames=(frames,extra=20)=>{
+    const spans=frames.slice(1).map((f,i)=>({i,dt:f[0]-frames[i][0],add:0,rem:0}));
+    const total=spans.reduce((n,s)=>n+s.dt,0)||1;
+    let used=0;
+    for(const s of spans){const exact=extra*s.dt/total;s.add=Math.floor(exact);s.rem=exact-s.add;used+=s.add;}
+    spans.slice().sort((a,b)=>b.rem-a.rem).slice(0,extra-used).forEach(s=>s.add++);
+    const out=[frames[0]];
+    spans.forEach(s=>{
+      const a=frames[s.i],b=frames[s.i+1],n=s.add;
+      for(let j=1;j<=n;j++){
+        const u=j/(n+1),p={};
+        for(const key of new Set([...Object.keys(a[1]),...Object.keys(b[1])])){
+          const av=a[1][key]||[0,0,0],bv=b[1][key]||[0,0,0];
+          p[key]=av.map((v,k)=>v+(bv[k]-v)*u);
+        }
+        out.push([+(a[0]+(b[0]-a[0])*u).toFixed(4),p,(a[2]||0)+((b[2]||0)-(a[2]||0))*u]);
+      }
+      out.push(b);
+    });
+    return out;
+  };
+  const walkR=cycle(1.2,44,u=>{
+    const p=2*Math.PI*u,s=Math.sin(p),c=Math.cos(p),lift=.045*(1-Math.cos(2*p));
+    return [{lower:[-3+2*c,0,2*s],t:[5+3*c,0,5*s],head:[-4-2*c,0,-4*s],
+      la:[-25*s,0,-8],lla:[-18-5*Math.max(0,s),0,0],lh:[0,0,-5*s],
+      ra:[25*s,0,8],rla:[-18-5*Math.max(0,-s),0,0],rh:[0,0,5*s],
+      ll:[-38*s,0,0],lll:[30*Math.max(0,s),0,0],lf:[-12*Math.max(0,s)+4*Math.max(0,-s),0,0],
+      rl:[38*s,0,0],rll:[30*Math.max(0,-s),0,0],rf:[-12*Math.max(0,-s)+4*Math.max(0,s),0,0]},lift];
+  });
+  const waveR=cycle(1.8,56,u=>{
+    const p=2*Math.PI*u,w=Math.sin(3*p),s=Math.sin(p);
+    return [{lower:[0,0,3*s],t:[2*s,0,4*s],head:[-2*s,0,-5*s],
+      la:[-7,0,12],lla:[-18,0,0],lh:[0,0,6],
+      ra:[-4,0,-132+14*w],rla:[-28+6*w,0,0],rh:[0,0,-10+14*w],
+      ll:[-3*s,0,0],rl:[3*s,0,0],lll:[8+5*Math.max(0,s),0,0],rll:[8+5*Math.max(0,-s),0,0],lf:[0,0,-3*s],rf:[0,0,3*s]},.025*(1-Math.cos(2*p))];
+  });
+  const danceR=cycle(1.8,56,u=>{
+    const p=2*Math.PI*u,s=Math.sin(p),c=Math.cos(p),beat=Math.sin(2*p);
+    return [{lower:[-4+4*c,0,8*s],t:[6*beat,0,17*s],head:[-5*beat,0,-10*s],
+      la:[-10*beat,0,85+35*s],lla:[-28+8*c,0,0],lh:[0,0,15*s],
+      ra:[8*beat,0,-85+35*s],rla:[-30-8*c,0,0],rh:[0,0,-15*s],
+      ll:[-25*s,0,0],lll:[24*Math.max(0,s),0,0],lf:[-10*Math.max(0,s),0,0],
+      rl:[25*s,0,0],rll:[24*Math.max(0,-s),0,0],rf:[-10*Math.max(0,-s),0,0]},.04+.1*(1-c)];
+  });
+  const cheerR=cycle(1.4,48,u=>{
+    const p=2*Math.PI*u,s=Math.sin(p),c=Math.cos(p),pulse=Math.max(0,Math.sin(2*p));
+    return [{lower:[-3+3*c,0,2*s],t:[-4+4*c,0,3*s],head:[-6,0,-3*s],
+      la:[-8,0,138+10*pulse],lla:[-25+8*pulse,0,0],lh:[0,0,10+8*pulse],
+      ra:[-8,0,-138-10*pulse],rla:[-25+8*pulse,0,0],rh:[0,0,-10-8*pulse],
+      ll:[-8*s,0,0],lll:[20*pulse,0,0],lf:[-6*pulse,0,0],
+      rl:[8*s,0,0],rll:[20*pulse,0,0],rf:[-6*pulse,0,0]},.03+.12*pulse];
+  });
+  const idleR=cycle(2,60,u=>{
+    const p=2*Math.PI*u,b=Math.sin(p),s=Math.sin(p*.5),weight=Math.sin(p-0.6);
+    return [{lower:[-1+2*b,0,1.5*weight],t:[-2+3*b,0,2*weight],head:[1.5*b,0,-2*weight],
+      la:[-2*weight,0,7+2*b],lla:[-14+2*b,0,0],lh:[0,0,2*weight],
+      ra:[2*weight,0,-7-2*b],rla:[-14+2*b,0,0],rh:[0,0,-2*weight],
+      ll:[1.5*weight,0,0],lll:[5+1.5*b,0,0],lf:[-1*b,0,0],
+      rl:[-1.5*weight,0,0],rll:[5+1.5*b,0,0],rf:[-1*b,0,0]},.015+.02*(1-b)];
+  });
+  return {
+    walk:{name:'Walk cycle',ease:'linear',loop:true,f:walkR},
+    ninjaRun:{name:'Ninja Run',ease:'linear',loop:true,f:ninjaFrames(false)},
+    wave:{name:'Wave',ease:'linear',loop:true,f:waveR},
+    dance:{name:'Dance',ease:'linear',loop:true,f:danceR},
+    cheer:{name:'Cheer',ease:'linear',loop:true,f:cheerR},
+    idle:{name:'Idle',ease:'linear',loop:true,f:idleR},
+    punch:{name:'Punch',ease:'smooth',loop:false,f:addFrames([
+      [0,full({lower:[-8,0,-8],t:[-12,0,-10],head:[5,0,8],la:[-28,0,28],lla:[-48,0,0],lh:[0,0,15],ra:[-32,0,-38],rla:[-65,0,0],rh:[0,0,-10],ll:[18,0,0],rl:[-18,0,0],lll:[12,0,0],rll:[6,0,0]})],
+      [.18,full({lower:[-12,0,-14],t:[-18,0,-18],head:[7,0,14],la:[-25,0,24],lla:[-55,0,0],ra:[-45,0,-60],rla:[-80,0,0],rh:[0,0,-15],ll:[22,0,0],rl:[-22,0,0],rll:[18,0,0],lf:[0,0,-8]})],
+      [.34,full({lower:[8,0,16],t:[20,0,22],head:[-8,0,-16],la:[-24,0,20],lla:[-30,0,0],lh:[0,0,10],ra:[-112,0,4],rla:[12,0,0],rh:[0,0,8],ll:[-12,0,0],rl:[18,0,0],lll:[8,0,0],rll:[20,0,0],rf:[-8,0,0]})],
+      [.43,full({lower:[6,0,12],t:[16,0,18],head:[-6,0,-12],la:[-22,0,18],lla:[-28,0,0],ra:[-108,0,4],rla:[10,0,0],ll:[-10,0,0],rl:[16,0,0],rll:[16,0,0]})],
+      [.62,full({lower:[-4,0,-6],t:[-8,0,-8],head:[4,0,6],la:[-20,0,16],lla:[-30,0,0],ra:[-42,0,-28],rla:[-38,0,0],ll:[10,0,0],rl:[-10,0,0],lll:[8,0,0],rll:[8,0,0]})],
+      [.9,full({})]
+    ])},
+    jump:{name:'Jump',ease:'smooth',loop:false,f:addFrames([
+      [0,full({})],[.18,full({lower:[-8,0,0],t:[-12,0,0],head:[5,0,0],la:[0,0,-28],lla:[-20,0,0],ra:[0,0,28],rla:[-20,0,0],ll:[42,0,0],rl:[42,0,0],lll:[24,0,0],rll:[24,0,0],lf:[-8,0,0],rf:[-8,0,0]}),-.2],
+      [.38,full({lower:[-8,0,0],t:[-8,0,0],head:[8,0,0],la:[0,0,150],lla:[-20,0,0],lh:[0,0,12],ra:[0,0,-150],rla:[-20,0,0],rh:[0,0,-12],ll:[-18,0,0],rl:[-18,0,0],lll:[42,0,0],rll:[42,0,0],lf:[-10,0,0],rf:[-10,0,0]}),1.6],
+      [.62,full({lower:[-5,0,0],t:[-5,0,0],head:[5,0,0],la:[0,0,135],lla:[-18,0,0],ra:[0,0,-135],rla:[-18,0,0],ll:[-12,0,0],rl:[-12,0,0],lll:[30,0,0],rll:[30,0,0],lf:[-8,0,0],rf:[-8,0,0]}),1.2],
+      [.82,full({lower:[12,0,0],t:[10,0,0],head:[-5,0,0],la:[0,0,18],ra:[0,0,-18],ll:[30,0,0],rl:[30,0,0],lll:[22,0,0],rll:[22,0,0],lf:[10,0,0],rf:[10,0,0]}),-.12],[1,full({})]
+    ])},
+    knockdown:{name:'Knockdown',ease:'linear',loop:false,f:knockFrames(false)},
+  };
+}const animNames=r6=>r6?{root:'Torso',t:'Torso',head:'Head',la:'LeftArm',ra:'RightArm',ll:'LeftLeg',rl:'RightLeg'}
+  :{root:'LowerTorso',lower:'LowerTorso',t:'UpperTorso',head:'Head',la:'LeftUpperArm',ra:'RightUpperArm',lla:'LeftLowerArm',rla:'RightLowerArm',ll:'LeftUpperLeg',rl:'RightUpperLeg',lll:'LeftLowerLeg',rll:'RightLowerLeg',lf:'LeftFoot',rf:'RightFoot',lh:'LeftHand',rh:'RightHand'};
+const raise=z=>Math.abs(z)>90?Math.sign(z)*.25*(1-Math.cos(z*Math.PI/180)):0;
+function loadAnim(key,type=rig){
+  if(keyframes.length&&!confirm('Replace your current animation?'))return false;
+  forgetProject(); if(playing)togglePlay();
+  if(type!==rig){
+    keyframes=[]; charGroup.position.y=0; build(type);
+    document.querySelectorAll('#rig-type .seg').forEach(b=>b.classList.toggle('active',b.dataset.rig===rig));
+    select(rig==='r6'?'Torso':'UpperTorso');
+  }
+  const r6=rig==='r6', a=library(r6)[key], N=animNames(r6);
+  keyframes=a.f.map(([time,spec,y=0])=>{
     const pose={charY:y,parts:{}};
     for(const id in parts) pose.parts[id]={pos:{x:0,y:0,z:0},rot:{x:0,y:0,z:0},scl:{x:1,y:1,z:1}};
-    for(const k in spec){const [x,yy,z]=spec[k]; pose.parts[N[k]].rot={x,y:yy,z}}
-    return {time,pose,ease:name==='punch'?'easeOut':'linear'};
+    for(const k in spec){const [x,yy,z]=spec[k]; if(pose.parts[N[k]]){pose.parts[N[k]].rot={x,y:yy,z}; if(r6&&(k==='la'||k==='ra'))pose.parts[N[k]].pos.x=raise(z)}}
+    return {time,pose,ease:a.ease};
   });
-  selectedKf=-1; playhead=0; setPose(keyframes[0].pose); renderTimeline(); updateKfUI(); togglePlay();
+  $('loop').checked=a.loop; selectedKf=-1; playhead=0; setPose(keyframes[0].pose); renderTimeline(); updateKfUI(); togglePlay();
+  return true;
 }
-document.querySelectorAll('[data-anim]').forEach(b=>b.onclick=()=>loadAnim(b.dataset.anim));
+
+// Store previews: a gray see-through figure for each animation
+let studio3d=null, storeRig='r6', storeFrame=0;
+function makeStage(){
+  const r=new THREE.WebGLRenderer({alpha:true,antialias:true}); r.setSize(180,180,false);
+  const cam=new THREE.PerspectiveCamera(42,1,.1,50); cam.position.set(8,3,8.5); cam.lookAt(0,.5,0);
+  return {r,cam,figures:{}};
+}
+function makeFigure(type){
+  const sc=new THREE.Scene(), J={}, world={};
+  const fill=new THREE.MeshBasicMaterial({color:0x8a8a8a,transparent:true,opacity:.45,depthWrite:false});
+  const line=new THREE.LineBasicMaterial({color:0x666666,transparent:true,opacity:.8});
+  const up=type==='r6'?{Head:'Torso',LeftArm:'Torso',RightArm:'Torso',LeftLeg:'Torso',RightLeg:'Torso'}:{...R15_HIERARCHY,LowerTorso:null,UpperTorso:'LowerTorso'};
+  for(const p of RIGS[type].parts){
+    const h=p.size[1], id=p.id;
+    const j=/^(Torso|LowerTorso)$/.test(id)?[0,0,0]:/^(Head|UpperTorso)$/.test(id)?[0,-h/2,0]
+      :[type==='r6'?(/Arm/.test(id)?-.5:.5)*Math.sign(-p.pos[0]):0, type==='r6'&&/Arm/.test(id)?.5:h/2, /Foot/.test(id)?-.15:0];
+    const c=[-p.pos[0], type==='r15'&&id==='Head'?1.9:p.pos[1], p.pos[2]];
+    world[id]=c.map((v,n)=>v+j[n]);
+    const g=new THREE.BoxGeometry(...p.size), m=new THREE.Mesh(g,fill);
+    m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),line)); m.position.set(-j[0],-j[1],-j[2]);
+    J[id]=new THREE.Group(); J[id].add(m);
+  }
+  let rootId;
+  for(const {id} of RIGS[type].parts){
+    const par=up[id];
+    J[id].position.set(...world[id].map((v,n)=>v-(par?world[par][n]:0)));
+    if(par)J[par].add(J[id]); else {sc.add(J[id]); rootId=id}
+  }
+  return {sc,J,rootId,baseY:world[rootId][1]};
+}
+function drawStore(now){
+  if($('store').hidden)return;
+  storeFrame=requestAnimationFrame(drawStore);
+  const r6=storeRig==='r6', lib=library(r6), N=animNames(r6), rad=THREE.MathUtils.degToRad;
+  const fig=studio3d.figures[storeRig]??=makeFigure(storeRig);
+  for(const c of document.querySelectorAll('#store-grid canvas')){
+    const {f,ease,loop}=lib[c.dataset.key], end=f[f.length-1][0], t=Math.min((now/1000)%(end+(loop?0:.8)),end);
+    let i=0; while(i<f.length-2&&t>f[i+1][0])i++;
+    const [t0,a,y0=0]=f[i], [t1,b,y1=0]=f[i+1], u=EASE[ease](Math.max(0,Math.min(1,(t-t0)/(t1-t0))));
+    Object.values(fig.J).forEach(g=>g.rotation.set(0,0,0));
+    for(const k of new Set([...Object.keys(a),...Object.keys(b)])){
+      const p=a[k]||[0,0,0], q=b[k]||[0,0,0];
+      fig.J[N[k]]?.rotation.set(...p.map((v,n)=>rad(v+(q[n]-v)*u)));
+    }
+    if(r6) for(const k of ['la','ra']){
+      const g=fig.J[N[k]]; g.userData.x??=g.position.x;
+      g.position.x=g.userData.x+raise(THREE.MathUtils.radToDeg(g.rotation.z));
+    }
+    fig.J[fig.rootId].position.y=fig.baseY+y0+(y1-y0)*u;
+    studio3d.r.render(fig.sc,studio3d.cam);
+    const x=c.getContext('2d'); x.clearRect(0,0,180,180); x.drawImage(studio3d.r.domElement,0,0);
+  }
+}
+function closeStore(){$('store').hidden=true; cancelAnimationFrame(storeFrame)}
+function openStore(){
+  if(!$('store').hidden)return;
+  if(playing)togglePlay();
+  studio3d??=makeStage(); storeRig=rig; markStoreRig();
+  const grid=$('store-grid'); grid.innerHTML='';
+  for(const [key,a] of Object.entries(library(true))){
+    const card=document.createElement('div'); card.className='card';
+    card.innerHTML=`<canvas width="180" height="180" data-key="${key}"></canvas><b>${a.name}</b><small>${a.loop?'Loops':'Plays once'}</small><button class="btn">Install</button>`;
+    card.querySelector('button').onclick=()=>{ if(loadAnim(key,storeRig)){closeStore();toast(a.name+' installed')} };
+    grid.appendChild(card);
+  }
+  $('store').hidden=false; storeFrame=requestAnimationFrame(drawStore);
+}
+const markStoreRig=()=>document.querySelectorAll('#store-rig .seg').forEach(b=>b.classList.toggle('active',b.dataset.r===storeRig));
+document.querySelectorAll('#store-rig .seg').forEach(b=>b.onclick=()=>{storeRig=b.dataset.r;markStoreRig()});
+$('btn-store').onclick=openStore; $('store-close').onclick=closeStore;
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',closeStore));
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeStore()});
+
+// Studio link (through codecanvas_bridge.py on this computer)
+const bridged=location.port==='34999';
+async function studioStatus(){
+  const el=$('studio-status');
+  if(!bridged){el.textContent='Not connected: open CodeCanvas with the bridge';return}
+  try{const r=await (await fetch('/ping')).json(); el.textContent=r.studio?'● Studio connected':'○ Waiting for the Studio plugin'; $('btn-studio').textContent=r.studio?'● Studio':'Connect Studio'}
+  catch{el.textContent='Bridge stopped. Run it again'}
+}
+function studioData(){
+  const n=v=>+v.toFixed(4), rad=v=>n(v*Math.PI/180), root=rig==='r6'?'Torso':'LowerTorso';
+  return {rig, loop:$('loop').checked, look:{shirt:0x2563c9,pants:0x2fa84f,face:"smile"}, keyframes:keyframes.map(k=>({t:k.time, e:k.ease||'smooth',
+    p:Object.fromEntries(Object.entries(k.pose.parts).map(([id,{pos,rot}])=>[id,[n(-pos.x),n(pos.y+(id===root?k.pose.charY:0)),n(-pos.z),rad(-rot.x),rad(rot.y),rad(-rot.z)]]))}))};
+}
+$('btn-studio').onclick=()=>{$('studio-menu').hidden=!$('studio-menu').hidden; studioStatus()};
+$('studio-send').onclick=async()=>{
+  if(!bridged){toast('Run the bridge first');return}
+  if(keyframes.length<2){toast('Add at least 2 keyframes');return}
+  try{const r=await fetch('/anim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(studioData())}); toast(r.ok?'Sent to Studio':'Send failed')}
+  catch{toast('Bridge stopped')}
+};
+if(bridged)setInterval(studioStatus,3000);
 
 // Ribbon tabs
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
@@ -948,7 +1408,7 @@ window.addEventListener('keydown',e=>{
 
 function resize(){
   if(busy)return;
-  const v=document.querySelector('.viewport');
+  const v=canvas.parentElement;
   const w=v.clientWidth,h=v.clientHeight;
   renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
 }
