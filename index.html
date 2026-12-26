@@ -155,7 +155,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 #chooser{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
 #chooser[hidden]{display:none}#chooser>div{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
 #chooser .btn{width:260px;padding:34px 16px;border-radius:14px}#chooser b{display:block;font-size:19px;margin-bottom:6px}#chooser small{color:var(--muted);font-size:12px}
-body.js-mode .rbx,body.js-mode #studio-menu,body:not(.js-mode) .jsonly{display:none}body.nonjs-code-mode .jsonly{display:none}
+body.js-mode .rbx,body.js-mode #studio-menu,body:not(.js-mode) .jsonly{display:none}body.nonjs-code-mode .jsonly{display:none}body.nonjs-code-mode .jsmodeonly,body:not(.js-mode) .jsmodeonly{display:none}
 body.js-mode{--bg:#090806;--panel:#13100b;--panel2:#20170c;--border:#493114;--text:#f3e4c6;--muted:#a28b68;--accent:#ffb02e;--accent2:#c8791c;background:var(--bg);font-family:var(--mono)}
 body.js-mode .topbar,body.js-mode .tabs,body.js-mode .ribbon,body.js-mode .timeline-bar,body.js-mode .status-bar,body.js-mode .sidebar{background:var(--panel);border-color:var(--border)}
 body.js-mode .btn{font-family:var(--mono);background:var(--panel2);border-color:#573b17;color:#f6d89a}body.js-mode .btn:hover,body.js-mode .btn.on{background:#3a260d;border-color:var(--accent);color:#ffd27a}body.js-mode .btn.primary{background:#9a5b11;border-color:#f5a623;color:#fff1d0}
@@ -191,13 +191,26 @@ body.blender-mode .viewport{background:#26282b!important}body.blender-mode .code
 body.blender-mode .part-item.active,body.blender-mode .row.sel{background:rgba(232,123,22,.2);color:#ffad59}body.blender-mode .row{border-color:#282a2e;color:#c0c1c3}body.blender-mode .tick{color:#9b9da1}body.blender-mode .tl-playhead{background:#f18a2a}
 body.blender-mode .key{background:#a95414;border-color:#ffc17b}body.blender-mode .key:hover,body.blender-mode .key.on{background:#ff9a35;box-shadow:0 0 8px #d97619}body.blender-mode .time,body.blender-mode .kf-count{color:#f09a42}
 #godot-tools[hidden],#blender-tools[hidden]{display:none}
+#cast-panel{position:fixed;z-index:140;right:14px;top:48px;width:min(420px,calc(100vw - 28px));max-height:calc(100vh - 64px);overflow:auto;padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 36px #0009;color:var(--text)}
+#cast-panel[hidden],#preview-hud[hidden]{display:none}
+.cast-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}.cast-head b,.cast-head small{display:block}.cast-head small{color:var(--muted);margin-top:4px}
+.cast-row{display:grid;grid-template-columns:minmax(72px,1fr) 42px minmax(104px,1.4fr) 64px 30px;align-items:center;gap:5px;padding:8px 4px;border-top:1px solid var(--border);font-size:12px}
+.cast-row.active{background:color-mix(in srgb,var(--accent) 15%,transparent);border-radius:5px}
+.cast-row select,.cast-row input{min-width:0;width:100%;padding:6px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:5px}.cast-row .btn{padding:4px}
+.cast-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#preview-hud{display:none;position:absolute;z-index:25;top:14px;left:14px;align-items:center;gap:8px;padding:10px 12px;background:#111c;color:#fff;border:1px solid #ffffff36;border-radius:9px;backdrop-filter:blur(8px)}
+body.preview-mode #app>nav,body.preview-mode .ribbon,body.preview-mode .timeline-bar,body.preview-mode .status-bar,body.preview-mode .sidebar,body.preview-mode #studio-menu{display:none!important}
+body.preview-mode .main{position:fixed!important;inset:0;z-index:220;display:block!important;grid-template-columns:none!important;grid-template-rows:none!important;overflow:hidden}
+body.preview-mode .main>.viewport{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;background:#0b0d11!important}
+body.preview-mode .views,body.preview-mode .fps,body.preview-mode .capture-flash{display:none}body.preview-mode #preview-hud{display:flex}
 </style>
 </head>
 <body>
 <svg style="display:none"><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 7l5 5-5 5M20 12H9a5 5 0 0 0 0 10"/></symbol><symbol id="i-mirror" viewBox="0 0 24 24"><path d="M12 3v18M8 7l-5 5 5 5z"/><path style="fill:var(--b)" d="M16 7l5 5-5 5z"/></symbol><symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect style="fill:var(--a)" x="9" y="3" width="6" height="4" rx="1"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><path style="fill:var(--b)" d="M3 7h7l2 3h9v9H3z"/></symbol><symbol id="i-drag" viewBox="0 0 24 24"><path style="fill:var(--b)" d="M5 4l13 6-5 2-2 6z"/><path d="M15 15l5 5"/></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/><circle style="fill:var(--b)" cx="12" cy="12" r="3"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><rect style="fill:var(--a)" x="3" y="13" width="8" height="8" rx="2"/><path d="M13 11l7-7M14 4h6v6"/></symbol><symbol id="i-rotate" viewBox="0 0 24 24"><path d="M19 8a8 8 0 1 0 1 6M20 3v6h-6"/><circle style="fill:var(--b)" cx="12" cy="12" r="3"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path style="fill:var(--a)" d="M10 4l7 8-7 8-7-8z"/><path d="M19 3v6M16 6h6"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path style="fill:var(--b)" d="M7 4l13 8-13 8z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect style="fill:var(--b)" x="6" y="5" width="4" height="14" rx="1"/><rect style="fill:var(--b)" x="14" y="5" width="4" height="14" rx="1"/></symbol><symbol id="i-start" viewBox="0 0 24 24"><path d="M5 5v14"/><path style="fill:var(--a)" d="M19 5l-10 7 10 7z"/></symbol><symbol id="i-end" viewBox="0 0 24 24"><path d="M19 5v14"/><path style="fill:var(--a)" d="M5 5l10 7-10 7z"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path style="fill:var(--a)" d="M16 11l5-3v8l-5-3z"/><circle style="fill:var(--b)" cx="8" cy="11" r="2"/></symbol><symbol id="i-pngs" viewBox="0 0 24 24"><path d="M8 4h12v12"/><rect style="fill:var(--a)" x="4" y="8" width="12" height="12" rx="2"/><circle style="fill:var(--b)" cx="8" cy="12" r="2"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v11M7 10l5 5 5-5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="4" y="4" width="11" height="11" rx="2"/><rect style="fill:var(--a)" x="9" y="9" width="11" height="11" rx="2"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path style="fill:var(--a)" d="M12 3l8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></symbol><symbol id="i-world" viewBox="0 0 24 24"><circle style="fill:var(--b)" cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><rect style="fill:var(--a)" x="5" y="8" width="14" height="11" rx="4"/><path d="M12 8V4M9 13h.1M15 13h.1"/></symbol></svg>
 <div id="app">
-<nav class="tabs"><b>CodeCanvas Studio</b><button class="on" data-tab="home">Home</button><button data-tab="avatar">Avatar</button><button data-tab="export">Export</button><span class="tab-link" id="btn-store">Store</span><span class="tab-link" id="btn-mode">⇄ Switch mode</span><a class="btn rbx" id="btn-studio" style="margin-left:auto">Connect Studio</a></nav>
+<nav class="tabs"><b>CodeCanvas Studio</b><button class="on" data-tab="home">Home</button><button data-tab="avatar">Avatar</button><button data-tab="export">Export</button><span class="tab-link" id="btn-store">Store</span><span class="tab-link" id="btn-scene">Scene</span><span class="tab-link jsmodeonly" id="btn-three-connect">Connect Three.js</span><span class="tab-link" id="btn-mode">⇄ Switch mode</span><a class="btn rbx" id="btn-studio" style="margin-left:auto">Connect Studio</a></nav>
 <div id="studio-menu" class="project-menu" style="top:36px" hidden><div class="project-menu-title" id="studio-status"></div><button class="btn" id="studio-send">Send animation to Studio</button><p style="margin-top:8px;color:var(--muted)">1. Run codecanvas_bridge.py and use the page it opens.<br>2. In Studio, turn on the CodeCanvas Sync plugin.<br>3. Select a rig, then press Send.</p></div>
+<div id="three-menu" class="project-menu" style="top:36px;right:190px;width:min(520px,calc(100vw - 24px))" hidden><div class="project-menu-title" id="three-status">Three.js connection is off</div><label style="display:block;margin:10px 0">Three.js page URL<input id="three-url" type="url" value="http://localhost:5173" style="display:block;width:100%;margin-top:5px"></label><div class="cast-actions"><button class="btn primary" id="three-open">Open and connect</button><button class="btn" id="three-disconnect">Disconnect</button><button class="btn" id="three-copy-adapter">Copy adapter</button></div><p style="margin:10px 0;color:var(--muted)">Paste this adapter into your Three.js project. Expose its character as <code>window.codeCanvasCharacter</code> and call <code>codeCanvasThreeUpdate(seconds)</code> before rendering.</p><pre id="three-adapter" class="code-block" style="max-height:220px;overflow:auto;white-space:pre"></pre></div>
 <div class="ribbon" data-page="home">
   <div class="group"><div id="tools"><button class="btn tool" data-tool="select"><svg class="ic"><use href="#i-drag"/></svg>Drag</button><button class="btn tool" data-tool="translate"><svg class="ic"><use href="#i-move"/></svg>Move</button><button class="btn tool" data-tool="scale"><svg class="ic"><use href="#i-scale"/></svg>Scale</button><button class="btn tool on" data-tool="rotate"><svg class="ic"><use href="#i-rotate"/></svg>Rotate</button></div><small>Tools (keys 1–4)</small></div>
   <div class="group engine-tools" id="godot-tools" hidden><div><button class="btn" id="godot-rest">Rest Pose</button><button class="btn" id="godot-bake">Bake Tracks</button></div><small>Godot Animation</small></div>
@@ -220,7 +233,7 @@ body.blender-mode .key{background:#a95414;border-color:#ffc17b}body.blender-mode
 </div>
 <div class="main">
   <aside class="sidebar left"><div class="panel"><div class="panel-title">Script</div><pre id="lua-out" class="code-block" style="max-height:none"></pre></div></aside>
-  <main class="viewport"><canvas id="c"></canvas><div class="views"><button class="btn tiny" data-view="front">Front</button><button class="btn tiny" data-view="side">Side</button><button class="btn tiny" data-view="top">Top</button></div><div class="capture-flash" id="flash"></div><div class="toast" id="toast"></div><div class="fps" id="fps"></div></main>
+  <main class="viewport"><canvas id="c"></canvas><div class="views"><button class="btn tiny" data-view="front">Front</button><button class="btn tiny" data-view="side">Side</button><button class="btn tiny" data-view="top">Top</button></div><div class="capture-flash" id="flash"></div><div class="toast" id="toast"></div><div class="fps" id="fps"></div><div id="preview-hud" hidden><strong>Live preview</strong><button class="btn" id="preview-reset">Restart</button><button class="btn primary" id="preview-play">Pause</button><button class="btn" id="preview-exit">Exit Preview</button></div></main>
   <aside class="sidebar right">
     <div class="panel"><div class="panel-title">Explorer</div><input id="filter" placeholder="Filter parts"><div class="part-list" id="part-list"></div></div>
     <div class="panel transform-grid"><div class="panel-title">Properties</div>
@@ -235,7 +248,7 @@ body.blender-mode .key{background:#a95414;border-color:#ffc17b}body.blender-mode
     <button class="btn tiny" id="btn-to-start"><svg class="ic"><use href="#i-start"/></svg></button><button class="btn tiny" id="btn-tl-play"><svg class="ic"><use href="#i-play"/></svg></button><button class="btn tiny" id="btn-to-end"><svg class="ic"><use href="#i-end"/></svg></button>
     <span class="time" id="tl-time"></span>
     <button class="btn tiny" id="btn-tl-del">Delete keyframe</button><button class="btn tiny" id="btn-clear-kf">Clear all</button>
-    <label><input type="checkbox" id="loop" checked> Loop</label>
+    <label><input type="checkbox" id="loop" checked> Loop</label><button class="btn tiny" id="btn-preview-mode">Preview</button>
     <span style="flex:1"></span><span class="kf-count" id="kf-count"></span>
     <label>FPS <input type="number" id="fps-input" value="30" min="1" max="60" style="width:40px"></label>
   </div>
@@ -249,6 +262,7 @@ body.blender-mode .key{background:#a95414;border-color:#ffc17b}body.blender-mode
 <button class="btn" data-mode="godot"><b>Godot Animation</b><small>GDScript for a Godot character</small></button>
 <button class="btn" data-mode="blender"><b>Blender Animation</b><small>Python keyframes for an armature</small></button></div></div>
 <div id="store" hidden><button class="btn" id="store-close" style="float:right">Close</button><h2>Animation Store</h2><p>Free and built in. Install puts one on your timeline.</p><div class="segmented" id="store-rig" style="width:160px"><button class="seg" data-r="r6">R6</button><button class="seg" data-r="r15">R15</button></div><div class="segmented" id="store-category" style="width:260px;margin-top:10px"><button class="seg active" data-category="all">Animations</button><button class="seg" data-category="monster">Monster</button></div><div class="store-grid" id="store-grid"></div></div>
+<section id="cast-panel" hidden><div class="cast-head"><div><b>Scene Cast</b><small>Choose Edit on any character to pose and keyframe it.</small></div><button class="btn tiny" id="cast-close">Close</button></div><div id="cast-list"></div><div class="cast-actions"><button class="btn primary" id="cast-play">Play Scene</button><button class="btn" id="cast-add">Add Character</button><button class="btn" id="cast-export">Export Scene</button><button class="btn" id="cast-exit">Exit Scene</button></div></section>
 <div id="project-menu" class="project-menu" hidden><div class="project-menu-title">Saved projects</div><div class="project-menu-actions"><button class="btn small" id="project-save-current">Save current</button><button class="btn small" id="project-new">New project</button></div><div id="project-list"></div></div>
 </div>
 
@@ -361,6 +375,8 @@ function applyStageTheme(){
 
 // ── Character (hierarchical for R15) ──────────────
 const charGroup = new THREE.Group(); scene.add(charGroup);
+let editGroup=charGroup, activeSceneActor=null;
+let ensembleActors=[], ensembleMainParts=null, ensembleActive=false, ensemblePlaying=false, ensembleTime=0, ensembleMainOrigin=null, ensemblePrevRadius=null, actorSerial=0;
 const parts = {};          // id -> mesh
 const partParents = {};    // id -> parent id or null
 let rig='r6', selected=null;
@@ -392,7 +408,7 @@ function build(rigType){
   }
   Object.keys(parts).forEach(k=>delete parts[k]);
   Object.keys(partParents).forEach(k=>delete partParents[k]);
-  tc.detach(); selected=null; rig=rigType;
+  tc.detach(); selected=null; rig=rigType;editGroup=charGroup;activeSceneActor=null;
 
   const def = RIGS[rigType];
 
@@ -474,7 +490,7 @@ function applyT(id){
 }
 
 function getPose(){
-  const pose={charY:charGroup.position.y, parts:{}};
+  const pose={charY:editGroup.position.y, parts:{}};
   Object.values(parts).forEach(m=>{
     const u=m.userData;
     pose.parts[u.id]={pos:{...u.pos},rot:{...u.rot},scl:{...u.scl}};
@@ -484,7 +500,7 @@ function getPose(){
 
 function setPose(pose){
   if(!pose)return;
-  charGroup.position.y=pose.charY||0;
+  editGroup.position.y=pose.charY||0;
   Object.entries(pose.parts||{}).forEach(([id,t])=>{
     if(!parts[id])return;
     Object.assign(parts[id].userData.pos, t.pos);
@@ -528,7 +544,7 @@ function resetParts(){
     m.userData.scl={x:1,y:1,z:1};
     applyT(m.userData.id);
   });
-  charGroup.position.y=0;
+  editGroup.position.y=0;
   if(selected)select(selected);
   updateLua();
 }
@@ -882,7 +898,7 @@ function updateLua(){
   const out=document.getElementById('lua-out');
   if(ready) try{localStorage.setItem('codecanvas',JSON.stringify({rig,keyframes:keyframes.map(({time,pose,ease})=>({time,pose,ease}))}))}catch{}
   if(keyframes.length<2){out.textContent=(mode==='js'||mode==='godot'||mode==='blender'?'//':'--')+' Capture at least 2 poses to generate a script';return}
-  if(mode==='js'){out.textContent=jsModule();return}
+  if(mode==='js'){out.textContent=jsModule();sendThreeAnimation();return}
   if(mode==='godot'){out.textContent=godotScript();return}
   if(mode==='blender'){out.textContent=blenderScript();return}
   const n=v=>+v.toFixed(4), rad=v=>n(v*Math.PI/180), root=rig==='r6'?'Torso':'LowerTorso';
@@ -1001,6 +1017,87 @@ function jsData(){
 function jsModule(){
   return "// three.js animation made in CodeCanvas\n// Use: const hero = createCharacter(); scene.add(hero.object);\n// Then every frame: hero.update(clock.getElapsedTime());\nimport * as THREE from 'three';\n\n"+jsData()+'export '+createCharacter.toString();
 }
+function threeAdapterCode(){
+  return [
+    '// CodeCanvas live adapter for a Three.js project.',
+    '// Expose a THREE.Group (or a CodeCanvas createCharacter() result), then call codeCanvasThreeUpdate(seconds) before render.',
+    'window.codeCanvasCharacter = window.codeCanvasCharacter || window.hero || window.character;',
+    'let codeCanvasAnimation = null;',
+    'let codeCanvasRootBaseY = null;',
+    'const codeCanvasBases = new Map();',
+    'const codeCanvasRad = Math.PI / 180;',
+    'const codeCanvasMix = (a, b, t) => a + (b - a) * t;',
+    'const codeCanvasEase = (name, t) => name === "linear" ? t : name === "easeIn" ? t*t : name === "easeOut" ? 1-(1-t)*(1-t) : name === "hold" ? 0 : t*t*(3-2*t);',
+    'const codeCanvasReply = (event, type) => event.source?.postMessage({type}, event.origin);',
+    'window.addEventListener("message", event => {',
+    '  if (event.data?.type === "codecanvas:three:hello") { codeCanvasReply(event, "codecanvas:three:ready"); return; }',
+    '  if (event.data?.type === "codecanvas:three:animation") {',
+    '    codeCanvasAnimation = event.data.animation;',
+    '    codeCanvasRootBaseY = null;',
+    '    codeCanvasBases.clear();',
+    '    codeCanvasReply(event, "codecanvas:three:applied");',
+    '  }',
+    '});',
+    'window.codeCanvasThreeUpdate = function(seconds) {',
+    '  const data = codeCanvasAnimation;',
+    '  const target = window.codeCanvasCharacter || window.hero || window.character;',
+    '  const root = target?.object || target;',
+    '  if (!data || !root || !data.frames?.length) return;',
+    '  if (codeCanvasRootBaseY === null) codeCanvasRootBaseY = root.position.y;',
+    '  const span = data.length || data.frames[data.frames.length-1].t || 1;',
+    '  const time = data.loop ? ((seconds % span) + span) % span : Math.min(seconds, span);',
+    '  let i = 0;',
+    '  while (i < data.frames.length-2 && time >= data.frames[i+1].t) i++;',
+    '  const a = data.frames[i], b = data.frames[i+1] || a;',
+    '  let u = Math.max(0, Math.min(1, (time-a.t) / Math.max(0.0001, b.t-a.t)));',
+    '  u = codeCanvasEase(a.e, u);',
+    '  root.position.y = codeCanvasRootBaseY + codeCanvasMix(a.y || 0, b.y || 0, u);',
+    '  const joints = target.joints || target.userData?.joints || {};',
+    '  for (const name of Object.keys(a.p)) {',
+    '    const node = joints[name] || root.getObjectByName?.(name);',
+    '    if (!node) continue;',
+    '    if (!codeCanvasBases.has(name)) codeCanvasBases.set(name, {p: node.position.clone(), r: node.rotation.clone(), s: node.scale.clone()});',
+    '    const base = codeCanvasBases.get(name), av = a.p[name], bv = b.p[name] || av;',
+    '    node.position.set(base.p.x+codeCanvasMix(av[0],bv[0],u), base.p.y+codeCanvasMix(av[1],bv[1],u), base.p.z+codeCanvasMix(av[2],bv[2],u));',
+    '    node.rotation.set(base.r.x+codeCanvasMix(av[3],bv[3],u)*codeCanvasRad, base.r.y+codeCanvasMix(av[4],bv[4],u)*codeCanvasRad, base.r.z+codeCanvasMix(av[5],bv[5],u)*codeCanvasRad);',
+    '    node.scale.set(base.s.x*codeCanvasMix(av[6],bv[6],u), base.s.y*codeCanvasMix(av[7],bv[7],u), base.s.z*codeCanvasMix(av[8],bv[8],u));',
+    '  }',
+    '};',
+    '// In your render loop: window.codeCanvasThreeUpdate(clock.getElapsedTime());'
+  ].join('\n')+'\n';
+}
+let threeTargetWindow=null,threeTargetOrigin=null,threePingTimer=null,threeConnected=false;
+function threePayload(){return {type:'codecanvas:three:animation',animation:{rig,frames:engineFrameData(),length:duration(),loop:$('loop').checked}}}
+function sendThreeAnimation(){
+  if(!threeConnected||!threeTargetWindow||threeTargetWindow.closed)return;
+  threeTargetWindow.postMessage(threePayload(),threeTargetOrigin);
+}
+function disconnectThree(){
+  if(threePingTimer)clearInterval(threePingTimer);
+  threePingTimer=null;threeTargetWindow=null;threeTargetOrigin=null;threeConnected=false;
+  if($('three-status'))$('three-status').textContent='Three.js connection is off';
+  const b=$('btn-three-connect');if(b)b.textContent='Connect Three.js';
+}
+function openThreeConnection(){
+  let url;
+  try{url=new URL($('three-url').value)}catch{toast('Enter a valid Three.js page URL');return}
+  if(!['http:','https:'].includes(url.protocol)){toast('Use an http or https Three.js URL');return}
+  const target=window.open(url.href,'CodeCanvasThreeTarget');
+  if(!target){toast('Allow popups to open the Three.js page');return}
+  if(threePingTimer)clearInterval(threePingTimer);
+  threeTargetWindow=target;threeTargetOrigin=url.origin;threeConnected=false;
+  $('three-status').textContent='Waiting for the Three.js adapter…';
+  threePingTimer=setInterval(()=>{if(!threeTargetWindow||threeTargetWindow.closed){disconnectThree();return}threeTargetWindow.postMessage({type:'codecanvas:three:hello'},threeTargetOrigin)},500);
+}
+window.addEventListener('message',e=>{
+  if(e.source!==threeTargetWindow||e.origin!==threeTargetOrigin)return;
+  if(e.data?.type==='codecanvas:three:ready'){
+    threeConnected=true;$('three-status').textContent=keyframes.length>=2?'Connected · live sync is on':'Connected · add 2 keyframes to sync';
+    $('btn-three-connect').textContent='Three.js Connected';sendThreeAnimation();
+  }else if(e.data?.type==='codecanvas:three:applied'){
+    $('three-status').textContent='Connected · animation synced';
+  }
+});
 function demoPage(){
   return '<!DOCTYPE html>\n<meta charset="UTF-8"><title>Animation demo</title>\n<style>body{margin:0;overflow:hidden;background:#1d1b24}<\/style>\n'
   +'<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}<\/script>\n'
@@ -1032,6 +1129,7 @@ function styleMode(){
 }
 function setMode(m){
   mode=m;
+  if(m!=='js'){disconnectThree();$('three-menu').hidden=true}else $('three-adapter').textContent=threeAdapterCode();
   const codeMode=m!=='roblox';
   document.body.classList.toggle('js-mode',codeMode);
   document.body.classList.toggle('nonjs-code-mode',codeMode&&m!=='js');
@@ -1061,7 +1159,7 @@ function buildPartList(){
 }
 
 document.querySelectorAll('#rig-type .seg').forEach(btn=>{
-  btn.onclick=()=>{if(btn.dataset.rig===rig)return; if(keyframes.length&&!confirm('Switching rigs clears your keyframes. Continue?'))return; forgetProject();keyframes=[];selectedKf=-1;playhead=0;charGroup.position.y=0;document.querySelectorAll('#rig-type .seg').forEach(b=>b.classList.remove('active'));btn.classList.add('active');build(btn.dataset.rig);renderTimeline();updateKfUI()};
+  btn.onclick=()=>{if(btn.dataset.rig===rig)return; if(keyframes.length&&!confirm('Switching rigs clears your keyframes. Continue?'))return; if(ensembleActive)exitSceneCast();forgetProject();keyframes=[];selectedKf=-1;playhead=0;charGroup.position.y=0;document.querySelectorAll('#rig-type .seg').forEach(b=>b.classList.remove('active'));btn.classList.add('active');build(btn.dataset.rig);renderTimeline();updateKfUI()};
 });
 ['pos-x','pos-y','pos-z','rot-x','rot-y','rot-z','scl-x','scl-y','scl-z'].forEach(id=>{
   document.getElementById(id).oninput=()=>{
@@ -1093,6 +1191,8 @@ function togglePlay(){
   if(!playing&&keyframes.length<2){toast('Capture 2 poses first');return}
   selectedKf=-1;
   playing=!playing;
+  if(ensembleActive)ensemblePlaying=playing;
+  if(ensembleActive&&$('cast-play'))$('cast-play').textContent=ensemblePlaying?'Pause Scene':'Play Scene';
   document.getElementById('btn-play').innerHTML=playing?'<svg class="ic"><use href="#i-pause"/></svg>Pause':'<svg class="ic"><use href="#i-play"/></svg>Play';
   document.getElementById('btn-tl-play').innerHTML=playing?'<svg class="ic"><use href="#i-pause"/></svg>':'<svg class="ic"><use href="#i-play"/></svg>';
 }
@@ -1109,6 +1209,46 @@ document.getElementById('btn-export-lua').onclick=()=>{
   const fileName=mode==='js'?'animation.js':mode==='godot'?'animation.gd':mode==='blender'?'animation.py':'codecanvas.lua';
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fileName;a.click();
 };
+function setPreviewPlaying(on){
+  ensemblePlaying=on;
+  if(keyframes.length>=2&&playing!==on)togglePlay();
+  $('preview-play').textContent=on?'Pause':'Play';
+  if($('cast-play'))$('cast-play').textContent=on?'Pause Scene':'Play Scene';
+}
+function togglePreviewMode(){
+  const entering=!document.body.classList.contains('preview-mode');
+  if(entering){
+    document.body.classList.add('preview-mode');$('preview-hud').hidden=false;
+    sceneTime=0;playhead=0;
+    if(keyframes.length>=2){const p=poseAt(0);if(p)setPose(p);setPreviewPlaying(true)}
+    else ensemblePlaying=true;
+  }else{
+    document.body.classList.remove('preview-mode');$('preview-hud').hidden=true;
+    setPreviewPlaying(false);
+  }
+  resize();
+}
+$('btn-preview-mode').onclick=togglePreviewMode;
+$('btn-three-connect').onclick=()=>{$('three-menu').hidden=!$('three-menu').hidden;$('three-adapter').textContent=threeAdapterCode()};
+$('three-open').onclick=openThreeConnection;
+$('three-disconnect').onclick=disconnectThree;
+$('three-copy-adapter').onclick=async()=>{try{await navigator.clipboard.writeText(threeAdapterCode());toast('Three.js adapter copied')}catch{toast('Copy was blocked by the browser')}};
+$('preview-exit').onclick=togglePreviewMode;
+$('preview-play').onclick=()=>setPreviewPlaying(!ensemblePlaying);
+$('preview-reset').onclick=()=>{
+  sceneTime=0;playhead=0;
+  if(keyframes.length>=2){const p=poseAt(0);if(p)setPose(p)}
+  setPreviewPlaying(true);updatePlayhead();
+};
+$('btn-scene').onclick=()=>{
+  if(!ensembleActive)startSceneCast();
+  $('cast-panel').hidden=!$('cast-panel').hidden;renderCastRows();
+};
+$('cast-close').onclick=()=>$('cast-panel').hidden=true;
+$('cast-play').onclick=()=>setPreviewPlaying(!ensemblePlaying);
+$('cast-add').onclick=addSceneActor;
+$('cast-export').onclick=exportSceneCast;
+$('cast-exit').onclick=exitSceneCast;
 
 // Keyboard shortcuts
 window.addEventListener('keydown', e=>{
@@ -1191,7 +1331,7 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{[orbit.theta,
 document.getElementById('filter').oninput=e=>{const v=e.target.value.toLowerCase();document.querySelectorAll('.part-item[data-id]').forEach(el=>el.hidden=!el.dataset.id.toLowerCase().includes(v))};
 
 // Undo history
-const $=id=>document.getElementById(id);
+function $(id){return document.getElementById(id)}
 let hist=[], at=-1, clip=null;
 function commit(){
   if(!ready||playing||busy||posing||frozen||tc.dragging)return;
@@ -1567,6 +1707,164 @@ function loadAnim(key,type=rig){
   return true;
 }
 
+function cloneActorNode(source){
+  let copy;
+  if(source.isMesh)copy=new THREE.Mesh(source.geometry,source.material.clone());
+  else if(source.isLineSegments)copy=new THREE.LineSegments(source.geometry,source.material.clone());
+  else copy=new THREE.Group();
+  copy.name=source.name;
+  copy.position.copy(source.position);copy.rotation.copy(source.rotation);copy.scale.copy(source.scale);
+  if(source.userData?.id)copy.userData={id:source.userData.id};
+  copy.visible=source.visible;
+  source.children.forEach(child=>copy.add(cloneActorNode(child)));
+  if(copy.isMesh){copy.castShadow=source.castShadow;copy.receiveShadow=source.receiveShadow;if(copy.material.emissive)copy.material.emissive.setHex(0)}
+  if(copy.isLineSegments)copy.visible=false;
+  return copy;
+}
+function makeSceneActor({main=false,action='walk',start=0}={}){
+  const group=main?charGroup:cloneActorNode(charGroup);
+  if(!main)scene.add(group);
+  const joints={},actorParts={},templates=ensembleMainParts||parts;
+  group.traverse(o=>{if(o.userData?.id)joints[o.userData.id]=o});
+  for(const [id,joint] of Object.entries(joints)){
+    if(main){actorParts[id]=joint;continue}
+    const template=templates[id]?.userData,mesh=joint.children.find(c=>c.isMesh);
+    const base=template?.base?[...template.base]:joint.position.toArray();
+    joint.userData={id,mesh,base,pos:{x:0,y:0,z:0},rot:{x:0,y:0,z:0},scl:{x:1,y:1,z:1}};
+    joint.position.set(...base);joint.rotation.set(0,0,0);if(mesh)mesh.scale.set(1,1,1);
+    actorParts[id]=joint;
+  }
+  const actor={id:++actorSerial,name:'Character '+actorSerial,main,group,joints,parts:actorParts,rig,action,start:+start||0,baseY:main?charGroup.position.y:0,basePos:{}};
+  Object.entries(joints).forEach(([id,j])=>actor.basePos[id]=j.position.clone());
+  actor.keyframes=main?structuredClone(keyframes):sceneClipToKeyframes(actor,action);
+  return actor;
+}
+function sceneClipToKeyframes(actor,action){
+  const clip=library(actor.rig==='r6')[action]||library(actor.rig==='r6').walk,N=animNames(actor.rig==='r6');
+  return clip.f.map(([time,spec,y=0])=>{
+    const pose={charY:y,parts:{}};
+    Object.keys(actor.parts).forEach(id=>pose.parts[id]={pos:{x:0,y:0,z:0},rot:{x:0,y:0,z:0},scl:{x:1,y:1,z:1}});
+    Object.entries(spec).forEach(([key,v])=>{const id=N[key];if(!pose.parts[id])return;pose.parts[id].rot={x:v[0],y:v[1],z:v[2]};if(actor.rig==='r6'&&(key==='la'||key==='ra'))pose.parts[id].pos.x=raise(v[2])});
+    return {time,pose,ease:clip.ease};
+  });
+}
+function setEditorActor(actor){
+  if(!actor)return;
+  if(ensemblePlaying){ensemblePlaying=false;if(playing)togglePlay()}
+  if(activeSceneActor)activeSceneActor.keyframes=structuredClone(keyframes);
+  activeSceneActor=actor;actor.action='editor';rig=actor.rig;editGroup=actor.group;
+  hist=[];at=-1;
+  Object.keys(parts).forEach(k=>delete parts[k]);Object.assign(parts,actor.parts);
+  keyframes=structuredClone(actor.keyframes||[]);selectedKf=-1;playhead=0;
+  buildPartList();select(Object.keys(parts)[0]||null);
+  if(keyframes[0])setPose(keyframes[0].pose);
+  renderTimeline();updateKfUI();updateLua();renderCastRows();
+}
+function layoutSceneActors(){
+  const count=ensembleActors.length;
+  ensembleActors.forEach((a,i)=>{a.group.position.x=(i-(count-1)/2)*2.8;if(!a.main)a.group.position.y=0});
+  if(ensembleActive){orbit.radius=Math.max(10,7+count*1.8);updateCam()}
+}
+function startSceneCast(){
+  if(ensembleActive)return;
+  ensembleActive=true;ensemblePlaying=false;ensembleTime=0;ensembleMainOrigin=charGroup.position.clone();ensemblePrevRadius=orbit.radius;ensembleMainParts={...parts};activeSceneActor=null;
+  ensembleActors=[makeSceneActor({main:true,action:'editor'}),makeSceneActor({action:'walk',start:.15})];
+  layoutSceneActors();ensembleActors.slice(1).forEach(a=>applyActorClip(a,a.start));setEditorActor(ensembleActors[0]);
+}
+function addSceneActor(){
+  if(!ensembleActive)startSceneCast();
+  const actor=makeSceneActor({action:'walk',start:ensembleActors.length*.15});
+  ensembleActors.push(actor);layoutSceneActors();setEditorActor(actor);
+}
+function exitSceneCast(){
+  if(activeSceneActor)activeSceneActor.keyframes=structuredClone(keyframes);
+  const main=ensembleActors.find(a=>a.main);
+  if(main){Object.keys(parts).forEach(k=>delete parts[k]);Object.assign(parts,main.parts);rig=main.rig;editGroup=charGroup;keyframes=structuredClone(main.keyframes||[]);activeSceneActor=null}
+  ensembleActors.forEach(a=>{if(!a.main){scene.remove(a.group);a.group.traverse(o=>{if(o.material&&!Array.isArray(o.material))o.material.dispose()})}});
+  ensembleActors=[];ensembleMainParts=null;ensembleActive=false;ensemblePlaying=false;ensembleTime=0;
+  if(ensembleMainOrigin){charGroup.position.copy(ensembleMainOrigin);ensembleMainOrigin=null}
+  if(ensemblePrevRadius!==null){orbit.radius=ensemblePrevRadius;ensemblePrevRadius=null;updateCam()}
+  buildPartList();if(parts[selected])select(selected);else select(Object.keys(parts)[0]||null);renderTimeline();updateKfUI();updateLua();$('cast-panel').hidden=true;resize();
+}
+function applyActorClip(actor,time){
+  const r6=actor.rig==='r6',lib=library(r6),clip=lib[actor.action];if(!clip||!clip.f.length)return;
+  const frames=clip.f,end=frames[frames.length-1][0]||1;
+  let t=Math.max(0,time-actor.start);
+  if(clip.loop)t=((t%end)+end)%end;else t=Math.min(t,end);
+  let i=0;while(i<frames.length-2&&t>frames[i+1][0])i++;
+  const [t0,p0,y0=0]=frames[i],[t1,p1,y1=0]=frames[i+1];
+  const u=EASE[clip.ease](Math.max(0,Math.min(1,(t-t0)/(t1-t0||1))));
+  const mix=(a,b)=>a+(b-a)*u,N=animNames(r6),rad=THREE.MathUtils.degToRad;
+  Object.entries(actor.joints).forEach(([id,j])=>{j.rotation.set(0,0,0);j.position.copy(actor.basePos[id])});
+  for(const key of new Set([...Object.keys(p0),...Object.keys(p1)])){
+    const a=p0[key]||[0,0,0],b=p1[key]||[0,0,0],joint=actor.joints[N[key]];
+    if(!joint)continue;
+    joint.rotation.set(...a.map((v,n)=>rad(mix(v,b[n]))));
+    if(r6&&(key==='la'||key==='ra'))joint.position.x=actor.basePos[N[key]].x+raise(THREE.MathUtils.radToDeg(joint.rotation.z));
+  }
+  actor.group.position.y=actor.baseY+mix(y0,y1);
+}
+function sampleSceneTimeline(frames,time,loop){
+  if(!frames?.length)return null;
+  const first=frames[0].time,last=frames[frames.length-1].time,span=last-first;
+  let t=Math.max(0,time);
+  if(t<first)t=first;
+  else if(loop&&span>0)t=first+((t-first)%span);
+  else t=Math.min(t,last);
+  if(t<=first)return frames[0].pose;
+  if(t>=last)return frames[frames.length-1].pose;
+  for(let i=0;i<frames.length-1;i++){
+    const a=frames[i],b=frames[i+1];
+    if(t>=a.time&&t<=b.time)return lerpPose(a.pose,b.pose,EASE[a.ease||'smooth']((t-a.time)/(b.time-a.time||1)));
+  }
+  return frames[0].pose;
+}
+function applyActorTimeline(actor,time){
+  const frames=actor===activeSceneActor?keyframes:actor.keyframes;
+  const pose=sampleSceneTimeline(frames,Math.max(0,time-actor.start),$('loop').checked);
+  if(!pose)return;
+  for(const [id,joint] of Object.entries(actor.parts)){
+    const v=pose.parts[id];if(!v)continue;
+    const base=joint.userData.base,mesh=joint.userData.mesh;
+    joint.position.set(base[0]+v.pos.x,base[1]+v.pos.y,base[2]+v.pos.z);
+    joint.rotation.set(THREE.MathUtils.degToRad(v.rot.x),THREE.MathUtils.degToRad(v.rot.y),THREE.MathUtils.degToRad(v.rot.z));
+    if(mesh)mesh.scale.set(v.scl.x,v.scl.y,v.scl.z);
+  }
+  actor.group.position.y=pose.charY||0;
+}
+function updateSceneActors(dt){
+  if(!ensembleActive)return;
+  if(activeSceneActor)activeSceneActor.keyframes=structuredClone(keyframes);
+  if(!ensemblePlaying)return;
+  ensembleTime+=dt*+$('speed').value;
+  ensembleActors.forEach(a=>{if(a.action==='editor')applyActorTimeline(a,ensembleTime);else applyActorClip(a,ensembleTime)});
+}
+function renderCastRows(){
+  const list=$('cast-list');list.innerHTML='';
+  const options=Object.entries(library(rig==='r6')).map(([key,a])=>'<option value="'+key+'">'+a.name+'</option>').join('');
+  ensembleActors.forEach(actor=>{
+    const row=document.createElement('div');row.className='cast-row'+(actor===activeSceneActor?' active':'');
+    row.innerHTML='<b>'+actor.name+'</b><button class="btn cast-edit">Edit</button><select aria-label="'+actor.name+' action"><option value="editor">Editable timeline</option>'+options+'</select><input type="number" min="0" step="0.1" value="'+actor.start+'" title="Start delay in seconds" aria-label="Start offset"><button class="btn" title="Remove character" '+(actor.main?'disabled':'')+'>×</button>';
+    const select=row.querySelector('select');select.value=actor.action;
+    row.querySelector('.cast-edit').onclick=()=>setEditorActor(actor);
+    select.onchange=()=>{actor.action=select.value;if(actor.action==='editor')setEditorActor(actor);else if(!ensemblePlaying)applyActorClip(actor,ensembleTime);renderCastRows()};
+    row.querySelector('input').onchange=e=>{actor.start=Math.max(0,+e.target.value||0);e.target.value=actor.start};
+    row.querySelectorAll('button')[1].onclick=()=>{if(actor.main)return;if(actor===activeSceneActor)setEditorActor(ensembleActors.find(a=>a.main));scene.remove(actor.group);ensembleActors=ensembleActors.filter(a=>a!==actor);layoutSceneActors();renderCastRows()};
+    list.appendChild(row);
+  });
+}
+function exportSceneCast(){
+  if(!ensembleActive){toast('Open Scene first');return}
+  if(activeSceneActor)activeSceneActor.keyframes=structuredClone(keyframes);
+  const packFrames=frames=>frames.map(k=>({t:k.time,e:k.ease||'smooth',y:k.pose.charY||0,p:Object.fromEntries(Object.entries(k.pose.parts).map(([id,{pos,rot,scl}])=>[id,[pos.x,pos.y,pos.z,rot.x,rot.y,rot.z,scl.x,scl.y,scl.z]]))}));
+  const actors=ensembleActors.map(a=>{
+    const clip=library(a.rig==='r6')[a.action];
+    if(a.action==='editor')return {name:a.name,rig:a.rig,action:'editable-timeline',start:a.start,position:a.group.position.toArray(),keyframes:packFrames(a===activeSceneActor?keyframes:a.keyframes||[])};
+    return {name:a.name,rig:a.rig,action:a.action,start:a.start,position:a.group.position.toArray(),loop:clip.loop,ease:clip.ease,frames:clip.f};
+  });
+  save(new Blob([JSON.stringify({format:'CodeCanvas Scene v1',engine:mode,fps:FPS(),loop:$('loop').checked,actors},null,2)],{type:'application/json'}),'codecanvas-scene.json');
+}
+
 // Store previews: a gray see-through figure for each animation
 let studio3d=null, storeRig='r6', storeCategory='all', storeFrame=0;
 function makeStage(){
@@ -1644,7 +1942,7 @@ document.querySelectorAll('#store-rig .seg').forEach(b=>b.onclick=()=>{storeRig=
 document.querySelectorAll('#store-category .seg').forEach(b=>b.onclick=()=>{storeCategory=b.dataset.category;document.querySelectorAll('#store-category .seg').forEach(x=>x.classList.toggle('active',x===b));renderStoreCards()});
 $('btn-store').onclick=openStore; $('store-close').onclick=closeStore;
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',closeStore));
-window.addEventListener('keydown',e=>{if(e.key==='Escape')closeStore()});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('preview-mode'))togglePreviewMode();closeStore();$('cast-panel').hidden=true}});
 
 // Studio link (through codecanvas_bridge.py on this computer)
 const bridged=location.port==='34999';
@@ -1724,6 +2022,7 @@ function loop(now){
     if(p) setPose(p);
     updatePlayhead();
   }
+  updateSceneActors(dt);
 
   renderer.render(scene,camera);
   frames++;
